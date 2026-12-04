@@ -347,13 +347,9 @@
 
 
 
-
-
-
-
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, Calculator, Check, CircleCheck, Info, Send } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Calculator, Check, ChevronDown, CircleCheck, Info, Send } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
@@ -517,6 +513,45 @@ function Option({ checked, onClick, title, desc, multi }) {
 
 const GRID = { 2: 'sm:grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-4', 5: 'grid-cols-5' }
 
+// Searchable list that always opens directly under the box (typing your own answer is allowed)
+function SearchList({ options, value, onChange }) {
+  const [open, setOpen] = useState(false)
+  const q = value.trim().toLowerCase()
+  const matches = options.filter((o) => !q || o.toLowerCase().includes(q))
+  return (
+    <div className="relative">
+      <input
+        className="input pr-10 normal-case tracking-normal"
+        value={value}
+        onChange={(e) => { onChange(e.target.value); setOpen(true) }}
+        onFocus={() => setOpen(true)}
+        onBlur={() => setTimeout(() => setOpen(false), 150)}
+        placeholder="Start typing, e.g. consultancy, IT, trading…"
+        autoComplete="off"
+        role="combobox"
+        aria-expanded={open}
+      />
+      <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-body/50" />
+      {open && matches.length > 0 && (
+        <ul role="listbox" className="absolute left-0 right-0 top-full z-20 mt-1.5 max-h-60 overflow-y-auto rounded-2xl border border-gray-200 bg-white py-1.5 shadow-xl">
+          {matches.map((o) => (
+            <li key={o}>
+              <button
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => { onChange(o); setOpen(false) }}
+                className={`block w-full px-4 py-2 text-left text-sm hover:bg-brand-50 ${o === value ? 'font-semibold text-brand-800' : 'text-ink'}`}
+              >
+                {o}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
 function Field({ f, value, onChange }) {
   const input = 'input normal-case tracking-normal'
   return (
@@ -548,12 +583,7 @@ function Field({ f, value, onChange }) {
           {f.o.map((o) => <option key={o}>{o}</option>)}
         </select>
       )}
-      {f.t === 'search' && (
-        <>
-          <input className={input} list={`list-${f.k}`} value={value || ''} onChange={(e) => onChange(e.target.value)} placeholder="Start typing, e.g. consultancy, IT, trading…" />
-          <datalist id={`list-${f.k}`}>{f.o.map((o) => <option key={o} value={o} />)}</datalist>
-        </>
-      )}
+      {f.t === 'search' && <SearchList options={f.o} value={value || ''} onChange={onChange} />}
       {f.note && <p className="flex items-start gap-2 text-sm text-body/70"><Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />{f.note}</p>}
       {f.help && <p className="text-sm text-body/70">Not sure? Read <a href="/blog/adgm-licence-types-explained" target="_blank" rel="noopener" className="font-semibold text-brand-700">ADGM licence types explained</a>.</p>}
     </fieldset>
@@ -777,3 +807,4 @@ function CostCalculator() {
 }
 
 export default CostCalculator
+
