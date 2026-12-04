@@ -248,7 +248,7 @@ function CostCalculator() {
               {step === 5 && (
                 <label className={label}>
                   <span className="font-display text-xl font-bold normal-case tracking-normal text-ink">Tell us briefly about your business *</span>
-                  <textarea rows="5" className={`${input} resize-none`} value={a.description} onChange={(e) => set('description', e.target.value)} placeholder="e.g. IT consultancy with 2 partners, planning to hire 3 staff" />
+                  <textarea rows="5" className={`${input} resize-none`} value={a.description} onChange={(e) => set('description', e.target.value)} placeholder="Tell us about your business activity and any other information you want to share" />
                 </label>
               )}
 
