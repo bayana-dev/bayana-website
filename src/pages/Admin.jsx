@@ -327,18 +327,25 @@ const TABS = {
   calculator: {
     table: 'cost_estimates',
     label: 'Cost calculator',
-    cols: ['created_at', 'name', 'phone', 'email', 'nationality', 'contact_by', 'service', 'licence', 'shareholders', 'visas', 'office', 'timing', 'in_uae', 'estimate_usd', 'description'],
+    cols: ['created_at', 'status', 'name', 'phone', 'email', 'nationality', 'contact_by', 'service', 'answers', 'estimate_usd', 'description'],
   },
 }
 
-// Extra answers shown in the detail panel for cost calculator leads
-const CALC_FIELDS = [
-  ['Nationality', 'nationality'], ['Preferred contact', 'contact_by'], ['Licence', 'licence'], ['Shareholders', 'shareholders'],
-  ['Visas needed', 'visas'], ['Office', 'office'], ['Start', 'timing'], ['Lives in UAE', 'in_uae'],
-]
+// Lead status for cost calculator leads
+const STATUSES = ['New', 'Quote sent', 'Client', 'Lost']
+const STATUS_STYLE = {
+  New: 'bg-blue-50 text-blue-800',
+  'Quote sent': 'bg-amber-50 text-amber-800',
+  Client: 'bg-brand-50 text-brand-800',
+  Lost: 'bg-gray-100 text-gray-600',
+}
+const StatusBadge = ({ s }) => <span className={`inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ${STATUS_STYLE[s] || STATUS_STYLE.New}`}>{s || 'New'}</span>
+
+// All answers as "Question: answer" lines
+const answerList = (a) => Object.entries(a || {}).filter(([, v]) => v !== undefined && v !== null && v !== '')
 
 function toCSV(rows, cols) {
-  const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`
+  const esc = (v) => `"${String(v && typeof v === 'object' ? answerList(v).map(([q, x]) => `${q}: ${x}`).join(' | ') : v ?? '').replace(/"/g, '""')}"`
   return [cols.join(','), ...rows.map((r) => cols.map((c) => esc(r[c])).join(','))].join('\n')
 }
 
@@ -404,6 +411,7 @@ function Admin() {
   const [service, setService] = useState('')
   const [open, setOpen] = useState(null)
   const [tab, setTab] = useState('enquiries')
+  const [statusFilter, setStatusFilter] = useState('')
 
   // Restore an existing login on page load
   useEffect(() => {
@@ -424,10 +432,13 @@ function Admin() {
     const { data, error } = await sb.from(TABS[tab].table).select('*').order('created_at', { ascending: false })
     if (error) setError(error.message)
     // Calculator leads: the business description is shown in the "Message" column
-    else setRows((data || []).map((r) => (tab === 'calculator' ? { ...r, message: r.description } : r)))
+    // Calculator leads: the "Message" column shows the answers and the business description
+    else setRows((data || []).map((r) => (tab === 'calculator'
+      ? { ...r, message: [...answerList(r.answers).map(([q, v]) => `${q}: ${v}`), r.description].filter(Boolean).join(' · ') }
+      : r)))
     setLoading(false)
   }
-  useEffect(() => { if (isAdmin) { setRows([]); setService(''); setOpen(null); load() } }, [isAdmin, tab]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (isAdmin) { setRows([]); setService(''); setStatusFilter(''); setOpen(null); load() } }, [isAdmin, tab]) // eslint-disable-line react-hooks/exhaustive-deps
 
   async function login(email, password) {
     setBusy(true); setError('')
@@ -453,6 +464,15 @@ function Admin() {
     setRows((r) => r.filter((x) => x.id !== id)); setOpen(null)
   }
 
+  // Change the status of a cost calculator lead (New / Quote sent / Client / Lost)
+  async function changeStatus(id, status) {
+    const sb = await getClient()
+    const { error } = await sb.from('cost_estimates').update({ status }).eq('id', id)
+    if (error) return setError(error.message)
+    setRows((r) => r.map((x) => (x.id === id ? { ...x, status } : x)))
+    setOpen((o) => (o && o.id === id ? { ...o, status } : o))
+  }
+
   function exportCSV() {
     const blob = new Blob(['﻿' + toCSV(filtered, TABS[tab].cols)], { type: 'text/csv;charset=utf-8' })
     const a = document.createElement('a')
@@ -466,8 +486,9 @@ function Admin() {
     const s = q.trim().toLowerCase()
     return rows.filter((r) =>
       (!service || r.service === service) &&
+      (!statusFilter || (r.status || 'New') === statusFilter) &&
       (!s || [r.name, r.phone, r.email, r.service, r.message].some((v) => v?.toLowerCase().includes(s))))
-  }, [rows, q, service])
+  }, [rows, q, service, statusFilter])
   const today = rows.filter((r) => new Date(r.created_at).toDateString() === new Date().toDateString()).length
   const week = rows.filter((r) => Date.now() - new Date(r.created_at) < 7 * 864e5).length
 
@@ -533,6 +554,12 @@ function Admin() {
             <option value="">All services</option>
             {services.map((s) => <option key={s}>{s}</option>)}
           </select>
+          {tab === 'calculator' && (
+            <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="input sm:w-44">
+              <option value="">All statuses</option>
+              {STATUSES.map((s) => <option key={s}>{s}</option>)}
+            </select>
+          )}
         </div>
 
         {error && <p className="mb-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
@@ -555,7 +582,7 @@ function Admin() {
                     <td className="whitespace-nowrap p-4 text-body/70">{fmtDate(r.created_at)}</td>
                     <td className="p-4 font-semibold text-ink">{r.name}</td>
                     <td className="p-4"><div>{r.phone}</div><div className="text-body/70">{r.email}</div></td>
-                    <td className="p-4">{r.service || '—'}</td>
+                    <td className="p-4">{r.service || '—'}{tab === 'calculator' && <div className="mt-1"><StatusBadge s={r.status} /></div>}</td>
                     <td className="max-w-sm p-4"><p className="line-clamp-2 text-body/80">{r.message}</p></td>
                   </tr>
                 ))}
@@ -568,6 +595,7 @@ function Admin() {
                   <button onClick={() => setOpen(r)} className="w-full p-4 text-left">
                     <div className="flex items-center justify-between gap-3"><span className="font-semibold text-ink">{r.name}</span><span className="text-xs text-body/60">{fmtDate(r.created_at)}</span></div>
                     {r.service && <span className="mt-1 inline-block rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-medium text-brand-800">{r.service}</span>}
+                    {tab === 'calculator' && <span className="ml-1.5"><StatusBadge s={r.status} /></span>}
                     <p className="mt-1 line-clamp-2 text-sm text-body/80">{r.message}</p>
                   </button>
                 </li>
@@ -589,12 +617,31 @@ function Admin() {
             <div className="flex-1 space-y-5 overflow-y-auto p-5 text-sm">
               {[['Phone / WhatsApp', open.phone], ['Email', open.email], ['Service', open.service],
                 ...(tab === 'calculator'
-                  ? [...CALC_FIELDS.map(([l, k]) => [l, open[k]]), ['ADGM fee estimate', open.estimate_usd ? `USD ${Number(open.estimate_usd).toLocaleString('en-US')}` : '']]
+                  ? [['Nationality', open.nationality], ['Preferred contact', open.contact_by], ['ADGM fee estimate', open.estimate_usd ? `USD ${Number(open.estimate_usd).toLocaleString('en-US')}` : '']]
                   : [['Sent from page', open.page]]),
               ].map(([l, v]) => (
                 <div key={l}><p className="text-xs font-semibold uppercase tracking-wide text-body/60">{l}</p><p className="mt-0.5 break-words text-ink">{v || '—'}</p></div>
               ))}
-              <div><p className="text-xs font-semibold uppercase tracking-wide text-body/60">{tab === 'calculator' ? 'About the business' : 'Message'}</p><p className="mt-1 whitespace-pre-wrap rounded-2xl bg-gray-50 p-4 leading-relaxed text-ink">{open.message}</p></div>
+              {tab === 'calculator' ? (
+                <>
+                  <label className="grid gap-1.5"><span className="text-xs font-semibold uppercase tracking-wide text-body/60">Status</span>
+                    <select value={open.status || 'New'} onChange={(e) => changeStatus(open.id, e.target.value)} className="input">
+                      {STATUSES.map((s) => <option key={s}>{s}</option>)}
+                    </select>
+                  </label>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-body/60">Answers</p>
+                    <dl className="mt-1 divide-y divide-gray-200 rounded-2xl bg-gray-50 px-4">
+                      {answerList(open.answers).map(([q, v]) => (
+                        <div key={q} className="py-2.5"><dt className="text-xs text-body/60">{q}</dt><dd className="font-semibold text-ink">{String(v)}</dd></div>
+                      ))}
+                    </dl>
+                  </div>
+                  <div><p className="text-xs font-semibold uppercase tracking-wide text-body/60">About the business</p><p className="mt-1 whitespace-pre-wrap rounded-2xl bg-gray-50 p-4 leading-relaxed text-ink">{open.description || '—'}</p></div>
+                </>
+              ) : (
+              <div><p className="text-xs font-semibold uppercase tracking-wide text-body/60">Message</p><p className="mt-1 whitespace-pre-wrap rounded-2xl bg-gray-50 p-4 leading-relaxed text-ink">{open.message}</p></div>
+              )}
             </div>
             <div className="grid gap-2 border-t border-gray-100 p-5">
               {open.phone && <a href={`https://wa.me/${waNumber(open.phone)}?text=${encodeURIComponent(`Hello ${open.name}, thank you for contacting Bayana Global.`)}`} target="_blank" rel="noopener" className="btn-whatsapp"><WhatsAppIcon /> Reply on WhatsApp</a>}
