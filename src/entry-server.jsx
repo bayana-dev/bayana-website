@@ -32,6 +32,7 @@ export const STATIC_ROUTES = [
   '/about',
   '/contact',
   '/blogs',
+    '/cost-calculator',
   ...services.map((s) => `/${s.slug}`),
   '/privacy-policy',
   '/terms',
