@@ -32,6 +32,7 @@ import ScrollToTop from './components/ScrollToTop'
 import WhatsAppButton from './components/WhatsAppButton'
 import Blogs from './pages/Blogs'
 import BlogDetail from './pages/BlogDetail'
+import CostCalculator from './pages/CostCalculator'
 
 import ScrollProgress from './components/ScrollProgress'
 import { useReveal } from './components/Reveal'
@@ -87,6 +88,7 @@ function App() {
         <Route path="/legal-translation-attestation-abu-dhabi" element={<TranslationAttestation />} />
         <Route path="/adgm-aml-dnfbp-compliance" element={<AmlCompliance />} />
         <Route path="/uae-free-zone-company-setup" element={<OtherFreeZones />} />
+                <Route path="/cost-calculator" element={<CostCalculator />} />
         <Route path="/blogs" element={<Blogs />} />
         <Route path="/blog/:slug" element={<BlogDetail />} />
 
