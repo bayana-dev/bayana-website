@@ -1,3 +1,201 @@
+// import { useEffect, useRef, useState } from 'react'
+// import { Link } from 'react-router-dom'
+// import { Bot, Mail, MessageCircle, Phone, Send, X } from 'lucide-react'
+// import { business, whatsappLink } from '../siteConfig'
+// import { WhatsAppIcon } from './Icons'
+
+// // ─────────────────────────────────────────────────────────────────────────────
+// // Bayana AI chat assistant (floating button above the WhatsApp bubble).
+// // Talks to the Python backend on Railway: VITE_CHAT_API_URL (set in Vercel).
+// // Short answers only; when the visitor wants details, a quote or to start,
+// // the backend sets show_contact and we show Call / WhatsApp / Contact page.
+// // ─────────────────────────────────────────────────────────────────────────────
+
+// const API = (import.meta.env.VITE_CHAT_API_URL || '').replace(/\/$/, '')
+
+// const WELCOME =
+//   "Hi! I'm Bayana's assistant 👋 I can answer quick questions about ADGM company setup, licences, DED to ADGM conversion, visas, office space and renewals. What would you like to know?"
+
+// const SUGGESTIONS = ['How do I set up a company in ADGM?', 'Which ADGM licence do I need?', 'I have a DED licence on Al Reem', 'How many visas can I get?']
+
+// // Turn plain text into text + clickable links (bayana.ae links open inside the site)
+// function RichText({ text, onNavigate }) {
+//   const parts = text.split(/(https?:\/\/[^\s)]+)/g)
+//   return parts.map((p, i) => {
+//     if (!/^https?:\/\//.test(p)) return <span key={i}>{p.replace(/\*\*/g, '')}</span>
+//     const clean = p.replace(/[.,]+$/, '')
+//     const internal = clean.match(/^https?:\/\/(www\.)?bayana\.ae(\/[^\s]*)?$/i)
+//     if (internal) {
+//       const to = internal[2] || '/'
+//       return <Link key={i} to={to} onClick={onNavigate} className="font-semibold text-brand-700 underline underline-offset-2">{to === '/' ? 'bayana.ae' : to}</Link>
+//     }
+//     return <a key={i} href={clean} target="_blank" rel="noopener" className="font-semibold text-brand-700 underline underline-offset-2">{clean.replace(/^https?:\/\//, '')}</a>
+//   })
+// }
+
+// function ContactCard() {
+//   return (
+//     <div className="mt-2 rounded-2xl border border-brand-100 bg-brand-50 p-3">
+//       <p className="mb-2 text-[13px] font-semibold text-ink">Talk to our team for exact details:</p>
+//       <div className="grid gap-1.5">
+//         <a href={whatsappLink('Hello Bayana, I was chatting with your website assistant and would like more details.')} target="_blank" rel="noopener" data-track="whatsapp" className="flex items-center gap-2 rounded-xl bg-whatsapp px-3 py-2 text-sm font-semibold text-white">
+//           <WhatsAppIcon className="h-4 w-4" /> WhatsApp us
+//         </a>
+//         <div className="grid grid-cols-2 gap-1.5">
+//           <a href={business.phoneHref} data-track="phone" className="flex items-center justify-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm font-semibold text-ink">
+//             <Phone className="h-4 w-4" /> Call
+//           </a>
+//           <Link to="/contact" className="flex items-center justify-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm font-semibold text-ink">
+//             <Mail className="h-4 w-4" /> Contact page
+//           </Link>
+//         </div>
+//         <p className="text-center text-xs text-body/60">{business.phone} · Mon–Fri 9 AM – 5 PM</p>
+//       </div>
+//     </div>
+//   )
+// }
+
+// function ChatWidget() {
+//   const [open, setOpen] = useState(false)
+//   const [messages, setMessages] = useState([{ role: 'assistant', content: WELCOME }])
+//   const [input, setInput] = useState('')
+//   const [busy, setBusy] = useState(false)
+//   const endRef = useRef(null)
+//   const inputRef = useRef(null)
+
+//   useEffect(() => {
+//     endRef.current?.scrollIntoView({ behavior: 'smooth' })
+//   }, [messages, busy])
+//   useEffect(() => {
+//     if (open) setTimeout(() => inputRef.current?.focus(), 150)
+//   }, [open])
+
+//   if (!API) return null // backend not set up yet
+
+//   async function send(text) {
+//     const q = (text ?? input).trim()
+//     if (!q || busy) return
+//     setInput('')
+//     const history = [...messages, { role: 'user', content: q }]
+//     setMessages(history)
+//     setBusy(true)
+//     if (window.gtag && history.filter((m) => m.role === 'user').length === 1) window.gtag('event', 'chatbot_start')
+//     try {
+//       const res = await fetch(`${API}/chat`, {
+//         method: 'POST',
+//         headers: { 'Content-Type': 'application/json' },
+//         body: JSON.stringify({ messages: history.slice(1).map(({ role, content }) => ({ role, content })) }),
+//       })
+//       const data = await res.json().catch(() => ({}))
+//       const reply = res.ok ? data.reply : data.detail || 'Sorry, something went wrong.'
+//       setMessages((m) => [...m, { role: 'assistant', content: reply, contact: res.ok ? data.show_contact : true }])
+//     } catch {
+//       setMessages((m) => [...m, { role: 'assistant', content: "Sorry, I can't connect right now. Our team will be happy to help you directly.", contact: true }])
+//     } finally {
+//       setBusy(false)
+//     }
+//   }
+
+//   return (
+//     <>
+//       {/* Chat panel */}
+//       {open && (
+//         <div
+//           role="dialog"
+//           aria-label="Bayana assistant"
+//           className="fixed bottom-[8.5rem] right-4 z-50 flex h-[min(560px,calc(100vh-10rem))] w-[min(380px,calc(100vw-2rem))] animate-fade-up flex-col overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-black/10 md:bottom-[9.5rem] md:right-6"
+//         >
+//           <div className="flex items-center justify-between gap-3 bg-brand-950 px-4 py-3 text-white">
+//             <div className="flex items-center gap-2.5">
+//               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10"><Bot className="h-5 w-5 text-brand-300" /></span>
+//               <div>
+//                 <p className="text-sm font-bold leading-tight">Bayana Assistant</p>
+//                 <p className="text-[11px] text-brand-50/70">AI answers · ADGM setup, licences & visas</p>
+//               </div>
+//             </div>
+//             <button onClick={() => setOpen(false)} aria-label="Close chat" className="rounded-full p-1.5 hover:bg-white/10"><X className="h-5 w-5" /></button>
+//           </div>
+
+//           <div className="flex-1 space-y-3 overflow-y-auto bg-gray-50 px-3 py-4 text-sm">
+//             {messages.map((m, i) => (
+//               <div key={i} className={m.role === 'user' ? 'flex justify-end' : ''}>
+//                 <div className={`max-w-[88%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 leading-relaxed ${m.role === 'user' ? 'rounded-br-md bg-brand-600 text-white' : 'rounded-bl-md bg-white text-ink shadow-sm ring-1 ring-black/5'}`}>
+//                   {m.role === 'user' ? m.content : <RichText text={m.content} onNavigate={() => setOpen(false)} />}
+//                 </div>
+//                 {m.contact && <ContactCard />}
+//               </div>
+//             ))}
+
+//             {/* Suggested questions before the first message */}
+//             {messages.length === 1 && (
+//               <div className="flex flex-wrap gap-1.5">
+//                 {SUGGESTIONS.map((s) => (
+//                   <button key={s} onClick={() => send(s)} className="rounded-full border border-brand-200 bg-white px-3 py-1.5 text-left text-[13px] font-medium text-brand-800 hover:bg-brand-50">{s}</button>
+//                 ))}
+//               </div>
+//             )}
+
+//             {busy && (
+//               <div className="inline-flex gap-1 rounded-2xl rounded-bl-md bg-white px-4 py-3 shadow-sm ring-1 ring-black/5" aria-label="Assistant is typing">
+//                 {[0, 1, 2].map((d) => <span key={d} className="h-2 w-2 animate-bounce rounded-full bg-brand-400" style={{ animationDelay: `${d * 150}ms` }} />)}
+//               </div>
+//             )}
+//             <div ref={endRef} />
+//           </div>
+
+//           <form onSubmit={(e) => { e.preventDefault(); send() }} className="flex items-center gap-2 border-t border-gray-100 bg-white p-2.5">
+//             <input
+//               ref={inputRef}
+//               value={input}
+//               onChange={(e) => setInput(e.target.value)}
+//               maxLength={600}
+//               placeholder="Ask about ADGM setup, visas…"
+//               aria-label="Your question"
+//               className="h-11 flex-1 rounded-full border border-gray-200 bg-gray-50 px-4 text-sm outline-none focus:border-brand-500 focus:bg-white"
+//             />
+//             <button type="submit" disabled={busy || !input.trim()} aria-label="Send" className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-600 text-white disabled:opacity-40">
+//               <Send className="h-4 w-4" />
+//             </button>
+//           </form>
+//           <p className="bg-white pb-2 text-center text-[10.5px] text-body/50">AI answers can be wrong. Please confirm details with our team.</p>
+//         </div>
+//       )}
+
+//       {/* Floating button (sits above the WhatsApp bubble) */}
+//       <button
+//         onClick={() => setOpen((o) => !o)}
+//         aria-label={open ? 'Close Bayana assistant' : 'Open Bayana assistant'}
+//         aria-expanded={open}
+//         className="group fixed bottom-[5rem] right-5 z-40 flex items-center md:bottom-[5.75rem] md:right-6"
+//       >
+//         {!open && (
+//           <span className="mr-3 hidden translate-x-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink opacity-0 shadow-lift transition duration-300 group-hover:translate-x-0 group-hover:opacity-100 md:inline">
+//             Ask Bayana AI
+//           </span>
+//         )}
+//         <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-700 text-white shadow-[0_12px_30px_-8px_rgba(0,0,0,.45)] transition duration-300 group-hover:scale-110 md:h-14 md:w-14">
+//           {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6 md:h-7 md:w-7" />}
+//         </span>
+//       </button>
+//     </>
+//   )
+// }
+
+// export default ChatWidget
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Bot, Mail, MessageCircle, Phone, Send, X } from 'lucide-react'
@@ -12,6 +210,11 @@ import { WhatsAppIcon } from './Icons'
 // ─────────────────────────────────────────────────────────────────────────────
 
 const API = (import.meta.env.VITE_CHAT_API_URL || '').replace(/\/$/, '')
+
+// TESTING SWITCH
+// false = hidden from visitors. Your team opens www.bayana.ae/?chat=1 to test it (full screen).
+// true  = live for everyone as the small chat bubble above WhatsApp.
+const LIVE = false
 
 const WELCOME =
   "Hi! I'm Bayana's assistant 👋 I can answer quick questions about ADGM company setup, licences, DED to ADGM conversion, visas, office space and renewals. What would you like to know?"
@@ -57,6 +260,7 @@ function ContactCard() {
 
 function ChatWidget() {
   const [open, setOpen] = useState(false)
+  const [testMode, setTestMode] = useState(false)
   const [messages, setMessages] = useState([{ role: 'assistant', content: WELCOME }])
   const [input, setInput] = useState('')
   const [busy, setBusy] = useState(false)
@@ -69,8 +273,17 @@ function ChatWidget() {
   useEffect(() => {
     if (open) setTimeout(() => inputRef.current?.focus(), 150)
   }, [open])
+  // Team test link: ?chat=1 opens the chat full screen
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).has('chat')) {
+      setTestMode(true)
+      setOpen(true)
+    }
+  }, [])
 
   if (!API) return null // backend not set up yet
+  if (!LIVE && !testMode) return null // hidden until testing is done
+  const full = testMode && !LIVE
 
   async function send(text) {
     const q = (text ?? input).trim()
@@ -103,7 +316,9 @@ function ChatWidget() {
         <div
           role="dialog"
           aria-label="Bayana assistant"
-          className="fixed bottom-[8.5rem] right-4 z-50 flex h-[min(560px,calc(100vh-10rem))] w-[min(380px,calc(100vw-2rem))] animate-fade-up flex-col overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-black/10 md:bottom-[9.5rem] md:right-6"
+          className={full
+            ? 'fixed inset-0 z-[100] flex flex-col overflow-hidden bg-white md:inset-x-0 md:inset-y-6 md:mx-auto md:max-w-3xl md:rounded-3xl md:shadow-2xl md:ring-1 md:ring-black/10'
+            : 'fixed bottom-[8.5rem] right-4 z-50 flex h-[min(560px,calc(100vh-10rem))] w-[min(380px,calc(100vw-2rem))] animate-fade-up flex-col overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-black/10 md:bottom-[9.5rem] md:right-6'}
         >
           <div className="flex items-center justify-between gap-3 bg-brand-950 px-4 py-3 text-white">
             <div className="flex items-center gap-2.5">
@@ -160,6 +375,9 @@ function ChatWidget() {
           <p className="bg-white pb-2 text-center text-[10.5px] text-body/50">AI answers can be wrong. Please confirm details with our team.</p>
         </div>
       )}
+
+      {/* Dark background behind the full-screen test chat */}
+      {full && open && <div className="fixed inset-0 z-[90] bg-brand-950/70" aria-hidden="true" />}
 
       {/* Floating button (sits above the WhatsApp bubble) */}
       <button
