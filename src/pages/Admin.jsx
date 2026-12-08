@@ -311,7 +311,7 @@ import logo from '../assets/bayana-logo.png'
  * the admin user is created in Supabase → Authentication → Users.
  * Only the email below can read or delete rows — enforced by RLS policies in Supabase, not just here.
  */
-const ADMIN_EMAIL = 'info@bayana.ae'
+const ADMIN_EMAIL = 'hello@bayana.ae'
 
 // Supabase is loaded only on this page (keeps the public site light)
 const getClient = async () => (await import('../supabaseClient')).supabase
