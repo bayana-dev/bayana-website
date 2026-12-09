@@ -177,7 +177,7 @@ function ContactForm({ defaultService = '' }) {
       </label>
       <input type="text" name="website" tabIndex="-1" autoComplete="off" value={form.website} onChange={set('website')} className="hidden" aria-hidden="true" />
       {status === 'error' && <p className="text-sm text-red-600 sm:col-span-2">Something went wrong. Please WhatsApp us instead.</p>}
-      <button disabled={status === 'sending' || !reachOk} className="btn-primary w-full sm:col-span-2 disabled:opacity-60">
+           <button disabled={status === 'sending'} className="btn-primary w-full sm:col-span-2 disabled:opacity-60">
         <Send className="h-4 w-4" /> {status === 'sending' ? 'Sending…' : 'Send enquiry'}
       </button>
       <p className="text-center text-xs text-body/70 sm:col-span-2">By sending, you agree to our <a href="/privacy-policy" className="font-semibold text-brand-700 hover:text-brand-900">privacy policy</a>.</p>
