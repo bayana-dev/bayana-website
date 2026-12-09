@@ -214,7 +214,7 @@ const API = (import.meta.env.VITE_CHAT_API_URL || '').replace(/\/$/, '')
 // TESTING SWITCH
 // false = hidden from visitors. Your team opens www.bayana.ae/?chat=1 to test it (full screen).
 // true  = live for everyone as the small chat bubble above WhatsApp.
-const LIVE = false
+const LIVE = true
 
 const WELCOME = "Hi! I'm Bayana's assistant 👋 Here are the services Bayana provides in ADGM, Abu Dhabi. Tap one for a quick overview, or type your question below."
 
