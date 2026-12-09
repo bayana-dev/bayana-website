@@ -328,9 +328,28 @@ const GROUPS = ['Company Setup', 'Corporate Services', 'Visa & Office', 'Legal &
 const GROUP_LABEL = { Other: 'Other UAE setups' }
 const serviceBySlug = Object.fromEntries(services.map((s) => [s.slug, s]))
 
+// Clean up AI formatting: "* point" / "- point" / "• point" lists become 1. 2. 3., and **bold**/# marks are removed
+function tidy(text = '') {
+  let n = 0
+  return text
+    .split('\n')
+    .map((line) => {
+      const m = line.match(/^\s*(?:[*\-•]|\d+[.)])\s+(.*)$/)
+      if (!m) {
+        if (line.trim()) n = 0 // a normal line ends the list
+        return line.replace(/^#+\s*/, '')
+      }
+      n += 1
+      return `${n}. ${m[1]}`
+    })
+    .join('\n')
+    .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/(^|\s)\*(\S.*?\S|\S)\*(?=\s|$|[.,])/g, '$1$2')
+}
+
 // Turn plain text into text + clickable links (bayana.ae links open inside the site)
 function RichText({ text, onNavigate }) {
-  const parts = text.split(/(https?:\/\/[^\s)]+)/g)
+  const parts = tidy(text).split(/(https?:\/\/[^\s)]+)/g)
   return parts.map((p, i) => {
     if (!/^https?:\/\//.test(p)) return <span key={i}>{p.replace(/\*\*/g, '')}</span>
     const clean = p.replace(/[.,]+$/, '')
@@ -476,7 +495,7 @@ function ChatWidget() {
 
   function pickService(s) {
     setTopic(s)
-    ask(s.short, `Give me a short overview of Bayana's "${s.short}" service: what it covers and who it is for, in 3-4 short bullet points. Do not add [CONTACT].`, s)
+    ask(s.short, `Give me a short overview of Bayana's "${s.short}" service: what it covers and who it is for, in 3-4 short numbered points (1. 2. 3.). Do not add [CONTACT].`, s)
   }
 
   function showDetails(s) {
@@ -505,7 +524,7 @@ function ChatWidget() {
           aria-label="Bayana assistant"
           className={full
             ? 'fixed inset-0 z-[100] flex flex-col overflow-hidden bg-white md:inset-x-0 md:inset-y-6 md:mx-auto md:max-w-3xl md:rounded-3xl md:shadow-2xl md:ring-1 md:ring-black/10'
-            : 'fixed bottom-[4.75rem] right-4 z-[60] flex h-[min(480px,calc(100dvh-10rem))] w-[min(380px,calc(100vw-2rem))] animate-fade-up flex-col overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-black/10 md:bottom-[5.75rem] md:right-6 md:h-[min(520px,calc(100dvh-11rem))]'}
+            : 'fixed bottom-[4.75rem] right-4 z-[60] flex h-[min(420px,calc(100dvh-10rem))] w-[min(380px,calc(100vw-2rem))] animate-fade-up flex-col overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-black/10 md:bottom-[5.75rem] md:right-6 md:h-[min(440px,calc(100dvh-11rem))]'}
         >
           <div className="flex items-center justify-between gap-3 bg-brand-950 px-4 py-3 text-white">
             <div className="flex items-center gap-2.5">
