@@ -165,8 +165,8 @@ function ContactForm({ defaultService = '' }) {
         <input required className="input normal-case tracking-normal" value={form.reach} onChange={set('reach')} placeholder="you@company.com or +971…" />
         {reach && !reachOk && <span className="text-xs font-medium normal-case tracking-normal text-red-600">Please enter a valid email or phone number.</span>}
       </label>
-      <label className={`${field} sm:col-span-2`}>Service
-        <select className="input normal-case tracking-normal" value={form.service} onChange={set('service')}>
+           <label className={`${field} sm:col-span-2`}>Service *
+        <select required className="input normal-case tracking-normal" value={form.service} onChange={set('service')}>
           <option value="">Select a service</option>
           {services.map((s) => <option key={s.slug} value={s.short}>{s.short}</option>)}
           <option value="Other">Other</option>
