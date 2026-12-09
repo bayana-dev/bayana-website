@@ -403,7 +403,7 @@ function ChatWidget() {
           aria-label="Bayana assistant"
           className={full
             ? 'fixed inset-0 z-[100] flex flex-col overflow-hidden bg-white md:inset-x-0 md:inset-y-6 md:mx-auto md:max-w-3xl md:rounded-3xl md:shadow-2xl md:ring-1 md:ring-black/10'
-            : 'fixed bottom-[8.5rem] right-4 z-50 flex h-[min(600px,calc(100vh-10rem))] w-[min(390px,calc(100vw-2rem))] animate-fade-up flex-col overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-black/10 md:bottom-[9.5rem] md:right-6'}
+            : 'fixed bottom-[5rem] right-4 z-[60] flex h-[min(460px,calc(100dvh-10.5rem))] w-[min(380px,calc(100vw-2rem))] animate-fade-up flex-col overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-black/10 md:bottom-[5.75rem] md:right-6 md:h-[min(500px,calc(100dvh-11.5rem))]'}
         >
           <div className="flex items-center justify-between gap-3 bg-brand-950 px-4 py-3 text-white">
             <div className="flex items-center gap-2.5">
@@ -460,12 +460,12 @@ function ChatWidget() {
       {/* Dark background behind the full-screen test chat */}
       {full && open && <div className="fixed inset-0 z-[90] bg-brand-950/70" aria-hidden="true" />}
 
-      {/* Floating button (sits above the WhatsApp bubble) */}
+      {/* Floating button (next to the WhatsApp bubble, on its left) */}
       <button
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? 'Close Bayana assistant' : 'Open Bayana assistant'}
         aria-expanded={open}
-        className="group fixed bottom-[5rem] right-5 z-40 flex items-center md:bottom-[5.75rem] md:right-6"
+        className="group fixed bottom-5 right-[5rem] z-[45] flex items-center md:bottom-6 md:right-[6rem]"
       >
         {!open && (
           <span className="mr-3 hidden translate-x-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink opacity-0 shadow-lift transition duration-300 group-hover:translate-x-0 group-hover:opacity-100 md:inline">
