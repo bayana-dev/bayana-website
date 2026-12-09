@@ -343,6 +343,7 @@ function tidy(text = '') {
       return `${n}. ${m[1]}`
     })
     .join('\n')
+    .replace(/\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/g, '$2')
     .replace(/\*\*(.+?)\*\*/g, '$1')
     .replace(/(^|\s)\*(\S.*?\S|\S)\*(?=\s|$|[.,])/g, '$1$2')
 }
@@ -467,7 +468,7 @@ function ChatWidget() {
   const add = (...m) => setMessages((prev) => [...prev, ...m])
 
   // Ask the AI. `shown` is what appears in the chat, `asked` is what the AI receives.
-  async function ask(shown, asked = shown, service = null) {
+  async function ask(shown, asked = shown, service = null, intro = '') {
     if (busy) return
     const history = [...messages, { role: 'user', content: shown, api: asked }]
     setMessages(history)
@@ -483,10 +484,10 @@ function ChatWidget() {
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(data.detail || 'error')
-      add({ role: 'assistant', content: data.reply, service, contact: data.show_contact ? topic || service || true : null })
+      add({ role: 'assistant', content: intro ? `${intro}\n${data.reply}` : data.reply, service, contact: data.show_contact ? topic || service || true : null })
     } catch (err) {
       // AI not available: still give the visitor something useful
-      if (service) add({ role: 'assistant', content: `${service.short}: ${service.cardText}`, service })
+      if (service) add({ role: 'assistant', content: `${intro || `${service.short}:`}\n${service.cardText}`, service })
       else add({ role: 'assistant', content: err.message && err.message !== 'error' ? err.message : "Sorry, I can't answer right now. Our team will be happy to help you directly.", contact: topic || true })
     } finally {
       setBusy(false)
@@ -495,7 +496,7 @@ function ChatWidget() {
 
   function pickService(s) {
     setTopic(s)
-    ask(s.short, `Give me a short overview of Bayana's "${s.short}" service: what it covers and who it is for, in 3-4 short numbered points (1. 2. 3.). Do not add [CONTACT].`, s)
+    ask(s.short, `Give me a short overview of Bayana's "${s.short}" service: what it covers and who it is for, in 3-4 short numbered points (1. 2. 3.). Do not include links and do not add [CONTACT].`, s, `Here's a quick overview of ${s.short}:`)
   }
 
   function showDetails(s) {
