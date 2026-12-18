@@ -36,13 +36,16 @@ Company setup
 - DED to ADGM Conversion - for Al Reem Island businesses, 1000+ conversions handled - {SITE}/adgm-company-formation
 - SPV Setup - hold shares, property or investments, through channel partners - {SITE}/adgm-company-formation
 - Foundation Setup - asset protection and family succession - {SITE}/adgm-company-formation
-Corporate services
-- Registered Office & Agent - through channel partners - {SITE}/adgm-csp-registered-office
-- Filings & Licence Renewal - renewal, confirmation statement, accounts, data protection, amendments - {SITE}/adgm-annual-filings-licence-renewal
-- Company Closure - visa cancellations, final filings, licence cancellation, strike-off - {SITE}/adgm-company-closure
-- AML & DNFBP Compliance - MLRO support, AML/KYC policies, goAML registration, through channel partners - {SITE}/adgm-aml-dnfbp-compliance
-Visa & office
-- Visa & Work Permits - establishment card, director, employee and dependent visas - {SITE}/adgm-visa-work-permit
+Corporate & compliance services
+- Filings & Licence Renewal - licence renewal, confirmation statement, data protection renewal, annual filings, shareholder/director/signatory amendments, name/activity changes, Articles of Association changes - {SITE}/adgm-annual-filings-licence-renewal
+- Immigration Portal Registration - portal registration, account setup and activation, authorised users, immigration file updates, visa application support - {SITE}/adgm-immigration-portal-registration
+- Real Estate Portal Registration - real estate portal registration, AccessRP lease registration, lease amendments, renewals and surrenders - {SITE}/adgm-real-estate-portal-registration
+- Establishment Card & E-Channel - establishment card applications and renewals, E-Channel registration, activation and renewals - {SITE}/adgm-establishment-card-e-channel
+- Visas & Work Permits - employment, director/partner and dependent visas, golden-visa work permits, work permits for residents sponsored by others, medicals, Emirates ID, entry permits, renewals and cancellations - {SITE}/adgm-visa-work-permit
+- Corporate Letters & Permits - corporate letters, NOCs, salary and employment letters, declarations, authorisation letters, permit applications - {SITE}/adgm-corporate-letters-noc-permits
+- AML & DNFBP Compliance - AML/CFT policies, KYC/CDD procedures, risk assessment, MLRO coordination, goAML registration, through partners - {SITE}/adgm-aml-dnfbp-compliance
+- Company Closure - liquidation, visa cancellations, final filings, licence cancellation, strike-off and deregistration - {SITE}/adgm-company-closure
+Office space
 - Office Space & Lease Upgrade - desks and offices at Addax Tower, AccessRP registration, visa-quota upgrades - {SITE}/adgm-office-space-lease
 Legal & documents
 - Notary Services at ADGM Courts - powers of attorney, resolutions, declarations - {SITE}/adgm-courts-notary
