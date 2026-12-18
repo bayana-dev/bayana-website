@@ -69,9 +69,10 @@ function Home() {
           tint
           id="legal-documents"
           eyebrow="Legal & documents"
-          title="Legal and Document Services"
-          intro={<>Notarisation at ADGM Courts, <L to="/adgm-non-muslim-will-registration">non-Muslim will registration</L>, translation and attestation.</>}
-          slugs={['adgm-courts-notary', 'adgm-non-muslim-will-registration', 'legal-translation-attestation-abu-dhabi']}
+          title="Legal & Document Services"
+          intro={<>Notarisation through ADGM Courts, <L to="/adgm-non-muslim-will-registration">non-Muslim wills</L>, translation and document attestation.</>}
+          slugs={['adgm-courts-notary', 'adgm-non-muslim-will-registration', 'legal-translation-attestation-abu-dhabi', 'document-attestation-legalisation-abu-dhabi']}
+          cols="lg:grid-cols-4"
         />
 
         <HowWeWork />
