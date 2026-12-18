@@ -21,6 +21,7 @@ const ICONS = {
   'adgm-courts-notary': Stamp,
   'adgm-non-muslim-will-registration': ScrollText,
   'legal-translation-attestation-abu-dhabi': Languages,
+  'document-attestation-legalisation-abu-dhabi': BadgeCheck,
   'uae-free-zone-company-setup': Globe2,
 }
 
