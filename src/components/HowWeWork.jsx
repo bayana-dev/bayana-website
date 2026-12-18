@@ -17,23 +17,24 @@ function HowWeWork() {
     <section className="section" aria-labelledby="how-we-work">
       <div className="container">
         <SectionHeader center eyebrow="Our process" title="How We Work" id="how-we-work" intro="From your first consultation to company formation, licensing and ongoing corporate support, we guide you through every stage of your ADGM journey." />
-        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+        <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-14">
           {steps.map(([Icon, t, d, badge], i) => (
-            <li key={t} {...reveal(i % 3, true, 120)} className="group relative flex flex-col overflow-hidden rounded-3xl border border-gray-200/80 bg-white p-6 shadow-soft transition duration-500 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift">
-              <span className="pointer-events-none absolute -right-1 -top-3 select-none font-display text-[4.5rem] font-extrabold leading-none text-brand-50 transition duration-500 group-hover:text-brand-100" aria-hidden="true">{i + 1}</span>
-              <span className="relative mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-700 ring-1 ring-brand-100 transition duration-500 group-hover:bg-brand-600 group-hover:text-white">
-                <Icon className="h-6 w-6" strokeWidth={1.7} />
+            <li key={t} {...reveal(i % 3, true, 140)} className="group relative text-center">
+              {/* Connector line to the next step in the same row (desktop) */}
+              {i % 3 !== 2 && (
+                <span className="absolute left-[calc(50%+2.75rem)] right-[calc(-50%+2.75rem)] top-8 hidden h-px bg-gradient-to-r from-brand-400 to-brand-200 lg:block" aria-hidden="true" />
+              )}
+              <span className="relative mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-brand-700 shadow-lift ring-1 ring-brand-100 transition duration-500 group-hover:bg-brand-600 group-hover:text-white">
+                <Icon className="h-7 w-7" strokeWidth={1.6} />
+                <span className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-brand-900 font-display text-xs font-bold text-white ring-4 ring-white">{i + 1}</span>
               </span>
-              <h3 className="relative mb-2 text-lg leading-snug">
-                <span className="mr-1.5 text-brand-600">{i + 1}.</span>{t}
-              </h3>
-              <p className="relative text-[15px] leading-relaxed text-body/90 [&]:!text-left">{d}</p>
+              <h3 className="mb-2 text-lg">{t}</h3>
+              <p className="mx-auto max-w-xs text-[15px] leading-relaxed text-body/90 !text-center">{d}</p>
               {badge && (
-                <span className={`relative mt-4 inline-flex w-fit items-center rounded-full px-3 py-1 text-xs font-bold ${badge === 'Free' ? 'bg-brand-600 text-white' : 'bg-amber-50 text-amber-800 ring-1 ring-amber-200'}`}>
+                <span className={`mt-3 inline-flex items-center rounded-full px-3 py-1 text-xs font-bold ${badge === 'Free' ? 'bg-brand-600 text-white' : 'bg-amber-50 text-amber-800 ring-1 ring-amber-200'}`}>
                   {badge}
                 </span>
               )}
-              <span className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-brand-500 to-brand-700 transition duration-500 group-hover:scale-x-100" aria-hidden="true" />
             </li>
           ))}
         </ol>
