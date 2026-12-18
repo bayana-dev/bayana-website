@@ -79,8 +79,8 @@ export const nav = [
     children: ['adgm-visa-work-permit', 'adgm-work-permit', 'adgm-office-space-lease', 'adgm-lease-registration'],
   },
   {
-    label: 'Legal & Documents',
-    children: ['adgm-courts-notary', 'adgm-non-muslim-will-registration', 'legal-translation-attestation-abu-dhabi'],
+    label: 'Legal & Document Services',
+    children: ['adgm-courts-notary', 'adgm-non-muslim-will-registration', 'legal-translation-attestation-abu-dhabi', 'document-attestation-legalisation-abu-dhabi'],
   },
   { label: 'Other Free Zones', to: '/uae-free-zone-company-setup' },
   { label: 'About', to: '/about' },
@@ -105,9 +105,10 @@ export const services = [
   { id: 27, slug: 'adgm-work-permit', page: 'WorkPermit', group: 'Visa & Office', short: 'Work Permits', cardText: 'Work permits for Golden Visa holders, dependents and staff sponsored elsewhere.' },
   { id: 17, slug: 'adgm-office-space-lease', page: 'OfficeSpaceLease', group: 'Visa & Office', short: 'Office Space & Lease Solutions', cardText: 'Coworking, dedicated desks and private offices at Addax Tower via Aegis Coworking.' },
   { id: 28, slug: 'adgm-lease-registration', page: 'LeaseRegistration', group: 'Visa & Office', short: 'Lease Registration & Amendments', cardText: 'AccessRP lease registration, upgrades, amendments, renewals and surrenders.' },
-  { id: 18, slug: 'adgm-courts-notary', page: 'CourtsNotary', group: 'Legal & Documents', short: 'Notary Services', cardText: 'Powers of attorney, resolutions and declarations at ADGM Courts.' },
-  { id: 19, slug: 'adgm-non-muslim-will-registration', page: 'NonMuslimWills', group: 'Legal & Documents', short: 'Non-Muslim Wills', cardText: 'Register a will covering UAE assets and guardianship at ADGM Courts.' },
-  { id: 20, slug: 'legal-translation-attestation-abu-dhabi', page: 'TranslationAttestation', group: 'Legal & Documents', short: 'Translation & Attestation', cardText: 'Certified translation, MOFA legalisation and ADGM certificates.' },
+  { id: 18, slug: 'adgm-courts-notary', page: 'CourtsNotary', group: 'Legal & Documents', short: 'Notary Services', cardText: 'Notarisation of corporate and personal documents, signatures and powers of attorney.' },
+  { id: 19, slug: 'adgm-non-muslim-will-registration', page: 'NonMuslimWills', group: 'Legal & Documents', short: 'Non-Muslim Wills', cardText: 'Wills for estate disposition, guardianship of minor children, or both.' },
+  { id: 20, slug: 'legal-translation-attestation-abu-dhabi', page: 'TranslationAttestation', group: 'Legal & Documents', short: 'Translation Services', cardText: 'Personal, corporate and legal translation across a wide range of languages.' },
+  { id: 30, slug: 'document-attestation-legalisation-abu-dhabi', page: 'DocumentAttestation', group: 'Legal & Documents', short: 'Document Attestation', cardText: 'UAE and international attestation: MOFA, embassy and consular legalisation.' },
   { id: 22, slug: 'uae-free-zone-company-setup', page: 'OtherFreeZones', group: 'Other', short: 'Other UAE Free Zones', cardText: 'Abu Dhabi mainland, Meydan, Dubai South, Ajman and more.' },
 ]
 
