@@ -151,6 +151,7 @@ import CorporateLetters from './pages/CorporateLetters'
 import WorkPermit from './pages/WorkPermit'
 import CorporateVisas from './pages/CorporateVisas'
 import LeaseRegistration from './pages/LeaseRegistration'
+import DocumentAttestation from './pages/DocumentAttestation'
 import FilingsRenewal from './pages/FilingsRenewal'
 import CompanyClosure from './pages/CompanyClosure'
 import VisaWorkPermit from './pages/VisaWorkPermit'
@@ -214,6 +215,7 @@ function App() {
         <Route path="/adgm-work-permit" element={<WorkPermit />} />
         <Route path="/adgm-visas-work-permits" element={<CorporateVisas />} />
         <Route path="/adgm-lease-registration" element={<LeaseRegistration />} />
+        <Route path="/document-attestation-legalisation-abu-dhabi" element={<DocumentAttestation />} />
         <Route path="/adgm-annual-filings-licence-renewal" element={<FilingsRenewal />} />
         <Route path="/adgm-company-closure" element={<CompanyClosure />} />
         <Route path="/adgm-visa-work-permit" element={<VisaWorkPermit />} />
