@@ -171,7 +171,7 @@ import heroImgMobile from '../assets/adgm-corporate-services-al-reem-island-960.
 const journey = [
   { icon: ClipboardList, title: 'Draft your Business Plan', text: 'Activities, structure and ownership' },
   { icon: FileCheck2, title: 'Reserve your Trade Name', text: 'ADGM Registration Authority' },
-  { icon: Building2, title: 'Arrange your Lease Agreement', text: <>Via <a href="https://www.aegiscoworking.ae/" target="_blank" rel="noopener" className="font-semibold text-brand-200 transition hover:text-white">Aegis Coworking</a>, Addax Tower</> },
+  { icon: Building2, title: 'Arrange your Office & Lease Agreement', text: <>Via <a href="https://www.aegiscoworking.ae/" target="_blank" rel="noopener" className="font-semibold text-brand-200 transition hover:text-white">Aegis Coworking</a>, Addax Tower</> },
   { icon: BadgeCheck, title: 'Issuance of Commercial Licence', text: 'Financial, non-financial or retail' },
   { icon: KeyRound, title: 'Register your Lease with AccessRP', text: 'ADGM real estate portal' },
   { icon: IdCard, title: 'Issue Establishment Card & E-Channel', text: 'Your company’s immigration file' },
