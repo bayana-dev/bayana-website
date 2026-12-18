@@ -27,7 +27,7 @@ function Services({ eyebrow, title, intro, slugs, items, cols = 'lg:grid-cols-3'
           {eyebrow && <p {...reveal(0)} className="eyebrow"><span className="h-1.5 w-1.5 rounded-full bg-brand-500" />{eyebrow}</p>}
           <h2 id={id} {...reveal(1)} className="section-title lg:whitespace-nowrap">{title}</h2>
           {intro && (
-            <div {...reveal(2)} className="mt-5 flex max-w-3xl gap-4">
+            <div {...reveal(2)} className="mt-5 flex max-w-5xl gap-4">
               <span className="mt-1.5 h-auto w-1 shrink-0 rounded-full bg-gradient-to-b from-brand-500 to-brand-200" aria-hidden="true" />
               <div className="text-[16px] leading-relaxed text-body md:text-[17.5px] !text-left [&_*]:!text-left">{intro}</div>
             </div>
