@@ -116,7 +116,7 @@
 
 
 import ServiceLayout from '../components/ServiceLayout'
-import { L, Ext } from '../components/InlineLink'
+import { L } from '../components/InlineLink'
 
 // Blueprint page 6 — /adgm-company-formation
 // Main keyword: ADGM company formation
@@ -139,57 +139,34 @@ const service = {
   ),
   sections: [
     {
-      h2: 'Choose Your Sector',
-      cards: ['adgm-financial-services-company-setup', 'adgm-non-financial-company-setup', 'adgm-retail-licence'],
-    },
-    { h2: 'Special Structures', cards: ['adgm-spv-setup', 'adgm-foundation-setup'] },
-    {
-      h2: 'Office Requirement',
+      h2: 'ADGM Company Formation',
       text: (
-        <p>
-          Companies on Al Reem Island and Al Maryah Island need a suitable registered office — a desk or an office.
-          See <L to="adgm-office-space-lease">ADGM office space on Al Reem Island</L>, available through our sister
-          company <Ext href="https://www.aegiscoworking.ae/">Aegis Coworking Business Center</Ext> at Addax Tower.
-        </p>
-      ),
-    },
-    {
-      h2: '100% Foreign Ownership',
-      text: (
-        <p>
-          ADGM allows foreign investors to own 100% of their company, subject to applicable requirements. We confirm
-          what applies to your chosen activity during the consultation.
-        </p>
-      ),
-    },
-    {
-      h2: 'After Your Company Is Registered',
-      text: (
-        <p>
-          Registration is the start. We also handle <L to="adgm-annual-filings-licence-renewal">ADGM licence renewal
-          and annual filings</L>, <L to="adgm-visa-work-permit">ADGM visa services</L> and, when needed,{' '}
-          <L to="adgm-company-closure">company closure</L>. If you are moving an existing Al Reem Island business across, see{' '}
-          <L to="ded-to-adgm-licence-conversion">DED to ADGM licence conversion</L>.
-        </p>
+        <>
+          <p>A structured process from initial consultation to commercial licence issuance.</p>
+          <h3>01. Initial Consultation &amp; Business Requirements</h3>
+          <p>Understanding your business objectives, proposed activities, ownership structure and ADGM incorporation requirements.</p>
+          <h3>02. Business Plan &amp; Activity Selection</h3>
+          <p>Preparation of the business plan, selection of suitable business activities and identification of applicable regulatory requirements.</p>
+          <h3>03. Company Structure &amp; Type Selection</h3>
+          <p>Guidance on selecting the appropriate ADGM legal structure and company type based on your business requirements.</p>
+          <h3>04. Trade Name Reservation</h3>
+          <p>Name availability checks, selection and reservation of your proposed company name with ADGM.</p>
+          <h3>05. Incorporation Documents Preparation</h3>
+          <p>Preparation and review of incorporation forms, declarations, resolutions and other required corporate documents.</p>
+          <h3>06. KYC Documentation &amp; Verification</h3>
+          <p>Collection, review and verification of shareholder, director, authorised signatory and beneficial owner KYC documents.</p>
+          <h3>07. Articles of Association &amp; Corporate Documents</h3>
+          <p>Preparation of standard, amended or bespoke Articles of Association, including bilingual English-Arabic documentation through our legal support team.</p>
+          <h3>08. Registered Office &amp; Lease Arrangement</h3>
+          <p>Arrangement of suitable office space and registered lease agreement through our sister company, Aegis Coworking Business Center.</p>
+          <h3>09. Application Submission &amp; Regulatory Follow-up</h3>
+          <p>Submission of the complete application to the ADGM Registration Authority, coordination of additional requirements and follow-up throughout the review process.</p>
+          <h3>10. Commercial Licence Issuance</h3>
+          <p>Coordination of final approvals and completion of the incorporation process leading to the issuance of your ADGM commercial licence.</p>
+        </>
       ),
     },
   ],
-  steps: {
-    h2: 'ADGM Company Formation',
-    intro: 'A structured process from initial consultation to commercial licence issuance.',
-    items: [
-      { t: 'Initial Consultation & Business Requirements', d: 'Understanding your business objectives, proposed activities, ownership structure and ADGM incorporation requirements.' },
-      { t: 'Business Plan & Activity Selection', d: 'Preparation of the business plan, selection of suitable business activities and identification of applicable regulatory requirements.' },
-      { t: 'Company Structure & Type Selection', d: 'Guidance on selecting the appropriate ADGM legal structure and company type based on your business requirements.' },
-      { t: 'Trade Name Reservation', d: 'Name availability checks, selection and reservation of your proposed company name with ADGM.' },
-      { t: 'Incorporation Documents Preparation', d: 'Preparation and review of incorporation forms, declarations, resolutions and other required corporate documents.' },
-      { t: 'KYC Documentation & Verification', d: 'Collection, review and verification of shareholder, director, authorised signatory and beneficial owner KYC documents.' },
-      { t: 'Articles of Association & Corporate Documents', d: 'Preparation of standard, amended or bespoke Articles of Association, including bilingual English-Arabic documentation through our legal support team.' },
-      { t: 'Registered Office & Lease Arrangement', d: 'Arrangement of suitable office space and registered lease agreement through our sister company, Aegis Coworking Business Center.' },
-      { t: 'Application Submission & Regulatory Follow-up', d: 'Submission of the complete application to the ADGM Registration Authority, coordination of additional requirements and follow-up throughout the review process.' },
-      { t: 'Commercial Licence Issuance', d: 'Coordination of final approvals and completion of the incorporation process leading to the issuance of your ADGM commercial licence.' },
-    ],
-  },
   audience:
     'Entrepreneurs, investors, family offices and growing companies that want an ADGM company with one point of contact for licence, visas and office.',
   faqs: [
