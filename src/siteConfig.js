@@ -62,15 +62,19 @@ export const nav = [
   { label: 'Home', to: '/' },
   { label: 'Company Setup', to: '/adgm-company-formation' },
   {
-    label: 'Corporate Services',
+    label: 'Corporate & Compliance Services',
     children: [
-      'adgm-csp-registered-office',
       'adgm-annual-filings-licence-renewal',
-      'adgm-company-closure',
+      'adgm-immigration-portal-registration',
+      'adgm-real-estate-portal-registration',
+      'adgm-establishment-card-e-channel',
+      'adgm-visa-work-permit',
+      'adgm-corporate-letters-noc-permits',
       'adgm-aml-dnfbp-compliance',
+      'adgm-company-closure',
     ],
   },
-  { label: 'Visa & Office', children: ['adgm-visa-work-permit', 'adgm-office-space-lease'] },
+  { label: 'Office Space', to: '/adgm-office-space-lease' },
   {
     label: 'Legal & Documents',
     children: ['adgm-courts-notary', 'adgm-non-muslim-will-registration', 'legal-translation-attestation-abu-dhabi'],
@@ -86,15 +90,18 @@ export const nav = [
 // ─────────────────────────────────────────────────────────────
 export const services = [
   { id: 6, slug: 'adgm-company-formation', page: 'CompanyFormation', group: 'Company Setup', short: 'ADGM Company Formation', cardText: 'Structure advice, name reservation, documents, KYC and Registration Authority filing.' },
-  { id: 13, slug: 'adgm-csp-registered-office', page: 'CspRegisteredOffice', group: 'Corporate Services', short: 'Registered Office & Agent', cardText: 'Registered office, registered agent and statutory filings through channel partners.' },
-  { id: 14, slug: 'adgm-annual-filings-licence-renewal', page: 'FilingsRenewal', group: 'Corporate Services', short: 'Filings & Licence Renewal', cardText: 'Renewal, confirmation statement, accounts, data protection and amendments.' },
-  { id: 15, slug: 'adgm-company-closure', page: 'CompanyClosure', group: 'Corporate Services', short: 'Company Closure', cardText: 'Visa cancellations, final filings, licence cancellation and strike-off.' },
-  { id: 16, slug: 'adgm-visa-work-permit', page: 'VisaWorkPermit', group: 'Visa & Office', short: 'Visa & Work Permits', cardText: 'Establishment card, director, employee and dependent visas, work permits.' },
+  { id: 14, slug: 'adgm-annual-filings-licence-renewal', page: 'FilingsRenewal', group: 'Corporate Services', short: 'Filings & Licence Renewal', cardText: 'Licence renewal, confirmation statements, data protection and company amendments.' },
+  { id: 23, slug: 'adgm-immigration-portal-registration', page: 'ImmigrationPortal', group: 'Corporate Services', short: 'Immigration Portal Registration', cardText: 'Portal registration, account activation and authorised user access for visas.' },
+  { id: 24, slug: 'adgm-real-estate-portal-registration', page: 'RealEstatePortal', group: 'Corporate Services', short: 'Real Estate Portal Registration', cardText: 'AccessRP lease registration, amendments, renewals and surrenders.' },
+  { id: 25, slug: 'adgm-establishment-card-e-channel', page: 'EstablishmentCard', group: 'Corporate Services', short: 'Establishment Card & E-Channel', cardText: 'Establishment card applications and renewals, E-Channel registration.' },
+  { id: 16, slug: 'adgm-visa-work-permit', page: 'VisaWorkPermit', group: 'Corporate Services', short: 'Visas & Work Permits', cardText: 'Employment, director and dependent visas, work permits, medicals and Emirates ID.' },
+  { id: 26, slug: 'adgm-corporate-letters-noc-permits', page: 'CorporateLetters', group: 'Corporate Services', short: 'Corporate Letters & Permits', cardText: 'Corporate letters, NOCs, salary letters, declarations and permits.' },
+  { id: 21, slug: 'adgm-aml-dnfbp-compliance', page: 'AmlCompliance', group: 'Corporate Services', short: 'AML & DNFBP Compliance', cardText: 'AML/CFT policies, KYC and CDD, MLRO coordination and goAML registration.' },
+  { id: 15, slug: 'adgm-company-closure', page: 'CompanyClosure', group: 'Corporate Services', short: 'Company Closure', cardText: 'Visa cancellations, final filings, licence cancellation and deregistration.' },
   { id: 17, slug: 'adgm-office-space-lease', page: 'OfficeSpaceLease', group: 'Visa & Office', short: 'Office Space & Lease Upgrade', cardText: 'Desks and offices at Addax Tower, AccessRP registration and visa-quota upgrades.' },
   { id: 18, slug: 'adgm-courts-notary', page: 'CourtsNotary', group: 'Legal & Documents', short: 'Notary Services', cardText: 'Powers of attorney, resolutions and declarations at ADGM Courts.' },
   { id: 19, slug: 'adgm-non-muslim-will-registration', page: 'NonMuslimWills', group: 'Legal & Documents', short: 'Non-Muslim Wills', cardText: 'Register a will covering UAE assets and guardianship at ADGM Courts.' },
   { id: 20, slug: 'legal-translation-attestation-abu-dhabi', page: 'TranslationAttestation', group: 'Legal & Documents', short: 'Translation & Attestation', cardText: 'Certified translation, MOFA legalisation and ADGM certificates.' },
-  { id: 21, slug: 'adgm-aml-dnfbp-compliance', page: 'AmlCompliance', group: 'Corporate Services', short: 'AML & DNFBP Compliance', cardText: 'MLRO support, AML and KYC policies, and goAML registration through channel partners.' },
   { id: 22, slug: 'uae-free-zone-company-setup', page: 'OtherFreeZones', group: 'Other', short: 'Other UAE Free Zones', cardText: 'Abu Dhabi mainland, Meydan, Dubai South, Ajman and more.' },
 ]
 
