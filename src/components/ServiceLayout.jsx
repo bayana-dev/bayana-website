@@ -65,7 +65,7 @@ const THEMES = {
     cta: 'btn bg-white text-brand-900 hover:-translate-y-0.5 hover:bg-brand-50',
     label: 'text-brand-600',
     audience: 'bg-gradient-to-br from-brand-100/60 via-brand-50 to-white ring-1 ring-brand-200',
-    bullets: 'chips',
+    bullets: 'list',
     bar: 'bg-brand-500',
     toc: 'border-brand-500 text-brand-800',
     steps: 'bg-gradient-to-br from-brand-600 to-brand-800 text-white',
@@ -236,7 +236,7 @@ function ServiceLayout({ service }) {
         />
 
         {/* 1–2. H1 + intro (same header style on every service page) */}
-        <PageHero crumbs={crumbs} title={s.h1} eyebrow={s.group === 'Other' ? 'UAE company setup' : s.group === 'Corporate Services' ? 'Corporate & Compliance Services' : s.group} service={s.short}>
+        <PageHero crumbs={crumbs} title={s.h1} eyebrow={s.group === 'Other' ? 'UAE company setup' : s.group === 'Corporate Services' ? 'Corporate & Compliance Services' : s.group === 'Visa & Office' ? 'Visa & Office Solutions' : s.group} service={s.short}>
                <div className="prose-bayana text-[15px] font-medium leading-relaxed text-brand-800 md:text-base [&_p]:!mb-0 [&_p]:inline [&_p:not(:last-child)]:after:content-['_'] [&_a]:!text-brand-950">{verifyText(s.intro)}</div>
          
           
