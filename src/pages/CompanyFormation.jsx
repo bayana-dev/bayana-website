@@ -124,7 +124,7 @@ import { L } from '../components/InlineLink'
 // Blueprint page 6 — /adgm-company-formation
 // Main keyword: ADGM company formation
 // Edit this page's text, FAQs and links in the object below. Layout is in components/ServiceLayout.jsx.
-// The 10 formation steps shown on the page
+// The 10 formation steps, shown as the page sections in this order
 const STEPS = [
   { t: 'Initial Consultation & Business Requirements', d: 'Understanding your business objectives, proposed activities, ownership structure and ADGM incorporation requirements.' },
   { t: 'Business Plan & Activity Selection', d: 'Preparation of the business plan, selection of suitable business activities and identification of applicable regulatory requirements.' },
@@ -154,33 +154,9 @@ const service = {
       documentation, licensing and Registration Authority coordination, we help you establish your business with confidence.
     </p>
   ),
-  sections: [
-    {
-      h2: 'ADGM Company Formation',
-      text: (
-        <>
-          <p className="!mb-7 !text-left text-lg font-medium text-ink">
-            A structured process from initial consultation to commercial licence issuance.
-          </p>
-          <ol className="relative space-y-4">
-            {/* vertical line joining the step numbers */}
-            <span aria-hidden="true" className="absolute bottom-6 left-[1.4rem] top-6 w-px bg-gradient-to-b from-brand-300 via-brand-200 to-transparent md:left-[1.65rem]" />
-            {STEPS.map((step, i) => (
-              <li key={step.t} className="relative flex gap-4 md:gap-5">
-                <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-700 font-display text-sm font-bold text-white shadow-lift ring-4 ring-white md:h-[3.3rem] md:w-[3.3rem] md:text-base">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <div className="flex-1 rounded-2xl border border-gray-200/80 bg-white p-4 shadow-soft transition duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-lift md:p-5">
-                  <h3 className="text-[17px] leading-snug md:text-lg">{step.t}</h3>
-                  <p className="!mb-0 !text-left mt-1.5 text-[15px] leading-relaxed text-body/85 md:text-base">{step.d}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </>
-      ),
-    },
-  ],
+  // Each step is its own section, so it shows with its number (01, 02 …) and in the left "On this page" menu.
+  sectionsIntro: 'A structured process from initial consultation to commercial licence issuance.',
+  sections: STEPS.map((step) => ({ h2: step.t, text: <p>{step.d}</p> })),
   audience:
     'Entrepreneurs, investors, family offices and growing companies that want an ADGM company with one point of contact for licence, visas and office.',
   faqs: [
