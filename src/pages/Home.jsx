@@ -173,19 +173,19 @@ function Home() {
           tint
           id="corporate-services"
           eyebrow="After registration"
-          title="Corporate Services After Registration"
-          intro={<>Stay compliant every year with <L to="/adgm-annual-filings-licence-renewal">ADGM licence renewal</L> and filings, make changes as your business grows, or close properly.</>}
-          slugs={['adgm-csp-registered-office', 'adgm-annual-filings-licence-renewal', 'adgm-company-closure', 'adgm-aml-dnfbp-compliance']}
+          title="Corporate & Compliance Services"
+          intro={<>Stay compliant every year with <L to="/adgm-annual-filings-licence-renewal">ADGM licence renewal</L> and filings, handle portals, visas and letters, or close properly.</>}
+          slugs={['adgm-annual-filings-licence-renewal', 'adgm-immigration-portal-registration', 'adgm-real-estate-portal-registration', 'adgm-establishment-card-e-channel', 'adgm-visa-work-permit', 'adgm-corporate-letters-noc-permits', 'adgm-aml-dnfbp-compliance', 'adgm-company-closure']}
           cols="lg:grid-cols-4"
         />
         <Services
           id="visas-office"
-          eyebrow="Visas & office"
-          title="Visas and Office Space in ADGM"
+          eyebrow="Office space"
+          title="Office Space in ADGM"
           intro={<>Office facilities are available through our sister company{' '}
             <a href={business.partner.url} target="_blank" rel="noopener" className="font-semibold text-brand-800 transition hover:text-brand-950">{business.partner.name}</a> at Addax Tower — so your licence, lease and visa quota line up from day one.</>}
-          slugs={['adgm-visa-work-permit', 'adgm-office-space-lease']}
-          cols="lg:grid-cols-2"
+          slugs={['adgm-office-space-lease']}
+          cols="lg:grid-cols-1"
         />
         <Services
           tint
