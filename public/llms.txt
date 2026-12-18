@@ -25,13 +25,16 @@ Key facts:
 - [Immigration Portal Registration](https://www.bayana.ae/adgm-immigration-portal-registration): Portal registration, account activation and authorised user access for visas.
 - [Real Estate Portal Registration](https://www.bayana.ae/adgm-real-estate-portal-registration): AccessRP lease registration, amendments, renewals and surrenders.
 - [Establishment Card & E-Channel](https://www.bayana.ae/adgm-establishment-card-e-channel): Establishment card applications and renewals, E-Channel registration.
-- [Visas & Work Permits](https://www.bayana.ae/adgm-visa-work-permit): Employment, director and dependent visas, work permits, medicals and Emirates ID.
+- [Visas & Work Permits](https://www.bayana.ae/adgm-visas-work-permits): Ongoing employment, director and dependent visas and work permits for your company.
 - [Corporate Letters & Permits](https://www.bayana.ae/adgm-corporate-letters-noc-permits): Corporate letters, NOCs, salary letters, declarations and permits.
 - [AML & DNFBP Compliance](https://www.bayana.ae/adgm-aml-dnfbp-compliance): AML/CFT policies, KYC and CDD, MLRO coordination and goAML registration.
 - [Company Closure](https://www.bayana.ae/adgm-company-closure): Visa cancellations, final filings, licence cancellation and deregistration.
 
-## Office Space
-- [Office Space & Lease Upgrade](https://www.bayana.ae/adgm-office-space-lease): Desks and offices at Addax Tower, AccessRP registration and visa-quota upgrades.
+## Visa & Office Solutions
+- [Visa Services](https://www.bayana.ae/adgm-visa-work-permit): Employment, director and family visas, medicals, Emirates ID, renewals and cancellations.
+- [Work Permits](https://www.bayana.ae/adgm-work-permit): Work permits for Golden Visa holders, dependents and staff sponsored elsewhere.
+- [Office Space & Lease Solutions](https://www.bayana.ae/adgm-office-space-lease): Coworking, dedicated desks and private offices at Addax Tower via Aegis Coworking.
+- [Lease Registration & Amendments](https://www.bayana.ae/adgm-lease-registration): AccessRP lease registration, upgrades, amendments, renewals and surrenders.
 
 ## Legal & Documents
 - [Notary Services](https://www.bayana.ae/adgm-courts-notary): Powers of attorney, resolutions and declarations at ADGM Courts.
