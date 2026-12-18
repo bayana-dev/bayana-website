@@ -162,19 +162,20 @@
 
 
 import { Link } from 'react-router-dom'
-import { ArrowRight, BadgeCheck, Building2, Calculator, CircleCheck, ClipboardList, FileCheck2, IdCard, MapPin, Plane, Sparkles } from 'lucide-react'
+import { ArrowRight, BadgeCheck, Building2, Calculator, CircleCheck, ClipboardList, FileCheck2, IdCard, KeyRound, MapPin, Plane, Sparkles } from 'lucide-react'
 import { business } from '../siteConfig'
 import heroImg from '../assets/adgm-corporate-services-al-reem-island.webp'
 import heroImgMobile from '../assets/adgm-corporate-services-al-reem-island-960.webp'
 
 // The ADGM journey shown on the floating card (from the PDF: licence → establishment card → visas → office)
 const journey = [
-  { icon: ClipboardList, title: 'Business plan drafted', text: 'Activities and structure defined' },
-  { icon: FileCheck2, title: 'Trade name reserved', text: 'With the ADGM Registration Authority' },
-  { icon: Building2, title: 'Office & lease on AccessRP', text: <>Via <a href="https://www.aegiscoworking.ae/" target="_blank" rel="noopener" className="font-semibold text-brand-200 transition hover:text-white">Aegis Coworking</a>, Addax Tower</> },
-  { icon: BadgeCheck, title: 'Commercial licence issued', text: 'Financial, non-financial or retail' },
-  { icon: IdCard, title: 'Establishment card & e-channel', text: 'Ready to sponsor visas' },
-  { icon: Plane, title: 'Visas & work permits', text: 'Director, employee & dependent' },
+  { icon: ClipboardList, title: 'Draft your Business Plan', text: 'Activities, structure and ownership' },
+  { icon: FileCheck2, title: 'Reserve your Trade Name', text: 'ADGM Registration Authority' },
+  { icon: Building2, title: 'Arrange your Lease Agreement', text: <>Via <a href="https://www.aegiscoworking.ae/" target="_blank" rel="noopener" className="font-semibold text-brand-200 transition hover:text-white">Aegis Coworking</a>, Addax Tower</> },
+  { icon: BadgeCheck, title: 'Issuance of Commercial Licence', text: 'Financial, non-financial or retail' },
+  { icon: KeyRound, title: 'Register your Lease with AccessRP', text: 'ADGM real estate portal' },
+  { icon: IdCard, title: 'Issue Establishment Card & E-Channel', text: 'Your company’s immigration file' },
+  { icon: Plane, title: 'Obtain Visas & Work Permits', text: 'Director, employee & dependent' },
 ]
 
 // Home hero. Hero text and buttons animate with CSS on load (no JS needed → fast LCP)
@@ -283,7 +284,7 @@ function Hero() {
             <ol className="relative space-y-3.5">
               <span className="absolute bottom-4 left-5 top-4 w-px bg-gradient-to-b from-brand-400 to-white/10" aria-hidden="true" />
               {journey.map(({ icon: Icon, title, text }, i) => (
-                <li key={title} className="relative flex animate-fade-up items-center gap-4" style={{ animationDelay: `${520 + i * 140}ms` }}>
+                <li key={title} className="relative flex animate-fade-up items-center gap-4" style={{ animationDelay: `${520 + i * 120}ms` }}>
                   <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white ring-4 ring-brand-950/60">
                     <Icon className="h-[18px] w-[18px]" />
                   </span>
@@ -291,7 +292,7 @@ function Hero() {
                     <span className="block font-semibold">{title}</span>
                     <span className="text-sm text-brand-50/70">{text}</span>
                   </span>
-                  <CircleCheck className="h-5 w-5 text-brand-400" />
+                  <CircleCheck className="h-5 w-5 shrink-0 text-brand-400" />
                 </li>
               ))}
             </ol>
