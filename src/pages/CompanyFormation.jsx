@@ -155,7 +155,7 @@ const service = {
     </p>
   ),
   // Each step is its own section, so it shows with its number (01, 02 …) and in the left "On this page" menu.
-  sectionsIntro: 'A structured process from initial consultation to commercial licence issuance.',
+  compact: true, // smaller step-style sections with less space between them
   sections: STEPS.map((step) => ({ h2: step.t, text: <p>{step.d}</p> })),
   audience:
     'Entrepreneurs, investors, family offices and growing companies that want an ADGM company with one point of contact for licence, visas and office.',
