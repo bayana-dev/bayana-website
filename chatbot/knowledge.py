@@ -41,12 +41,15 @@ Corporate & compliance services
 - Immigration Portal Registration - portal registration, account setup and activation, authorised users, immigration file updates, visa application support - {SITE}/adgm-immigration-portal-registration
 - Real Estate Portal Registration - real estate portal registration, AccessRP lease registration, lease amendments, renewals and surrenders - {SITE}/adgm-real-estate-portal-registration
 - Establishment Card & E-Channel - establishment card applications and renewals, E-Channel registration, activation and renewals - {SITE}/adgm-establishment-card-e-channel
-- Visas & Work Permits - employment, director/partner and dependent visas, golden-visa work permits, work permits for residents sponsored by others, medicals, Emirates ID, entry permits, renewals and cancellations - {SITE}/adgm-visa-work-permit
+- Visas & Work Permits (ongoing corporate support) - employment, director/partner and dependent visas, Golden Visa work permits, medicals, Emirates ID, renewals and cancellations - {SITE}/adgm-visas-work-permits
 - Corporate Letters & Permits - corporate letters, NOCs, salary and employment letters, declarations, authorisation letters, permit applications - {SITE}/adgm-corporate-letters-noc-permits
 - AML & DNFBP Compliance - AML/CFT policies, KYC/CDD procedures, risk assessment, MLRO coordination, goAML registration, through partners - {SITE}/adgm-aml-dnfbp-compliance
 - Company Closure - liquidation, visa cancellations, final filings, licence cancellation, strike-off and deregistration - {SITE}/adgm-company-closure
-Office space
-- Office Space & Lease Upgrade - desks and offices at Addax Tower, AccessRP registration, visa-quota upgrades - {SITE}/adgm-office-space-lease
+Visa & office solutions
+- Visa Services - employment, director/shareholder and family visas, entry permits, change of status, medicals, Emirates ID, renewals, cancellations - {SITE}/adgm-visa-work-permit
+- Work Permits - for Golden Visa holders, eligible dependents and employees sponsored by other UAE companies - {SITE}/adgm-work-permit
+- Office Space & Lease Solutions - coworking, hot desks, dedicated desks and private offices at Addax Tower via sister company Aegis Coworking - {SITE}/adgm-office-space-lease
+- Lease Registration & Amendments - AccessRP lease registration, upgrades, amendments, renewals, surrenders, registered address updates - {SITE}/adgm-lease-registration
 Legal & documents
 - Notary Services at ADGM Courts - powers of attorney, resolutions, declarations - {SITE}/adgm-courts-notary
 - Non-Muslim Wills at ADGM Courts - {SITE}/adgm-non-muslim-will-registration
