@@ -643,6 +643,7 @@ function ServiceLayout({ service }) {
           </aside>
 
           <div className="min-w-0">
+                               {s.sectionsIntro && <p className="text-lg font-medium text-ink md:text-xl">{s.sectionsIntro}</p>}
             {s.sections.map((sec, si) => (
                             <section key={sec.h2} className="border-b border-gray-100 py-8 first:pt-0 last:border-0 md:py-9" aria-labelledby={slugify(sec.h2)}>
                 <div {...reveal(0)} className="mb-5">
