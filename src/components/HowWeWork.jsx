@@ -1,37 +1,42 @@
-import { ClipboardList, FileSignature, MessagesSquare, Rocket } from 'lucide-react'
+import { BadgeCheck, ClipboardList, MessagesSquare, Rocket, Scale, Send } from 'lucide-react'
 import SectionHeader from './SectionHeader'
 import { reveal } from './Reveal'
 
+// [icon, title, text, badge (optional)]
 const steps = [
-  [MessagesSquare, 'Free consultation', 'On your structure and business activity.'],
-  [ClipboardList, 'Documents and KYC', 'We prepare and review everything.'],
-  [FileSignature, 'Submission and follow-up', 'With the ADGM Registration Authority.'],
-  [Rocket, 'Licence and beyond', 'Establishment card, visas and ongoing support.'],
+  [MessagesSquare, 'Free Initial Consultation', 'Discuss your business activity, company structure and ADGM setup requirements with our team.', 'Free'],
+  [Scale, 'Regulatory & Compliance Consultation', 'Specialist consultation on regulatory, licensing and compliance requirements for financial, non-financial and other regulated business activities, where required.', 'Chargeable, if applicable'],
+  [ClipboardList, 'Documentation & KYC', 'Preparation, collection and review of incorporation documents, shareholder details and KYC requirements.'],
+  [Send, 'Application Submission & Follow-up', 'Submit applications to the ADGM Registration Authority and coordinate with the relevant departments throughout the review process.'],
+  [BadgeCheck, 'Licence Issuance', 'Coordinate the final approval process and issuance of your ADGM commercial licence.'],
+  [Rocket, 'Post-Registration Services', 'Support with establishment cards, immigration, visas, office arrangements, regulatory filings and ongoing corporate compliance.'],
 ]
 
 function HowWeWork() {
   return (
     <section className="section" aria-labelledby="how-we-work">
       <div className="container">
-        <SectionHeader center eyebrow="Our process" title="How We Work" id="how-we-work" intro="Four clear stages from first conversation to a fully operating ADGM company." />
-        <div className="relative">
-          {/* Connector line that draws itself (desktop) */}
-          <div className="absolute left-[12.5%] right-[12.5%] top-8 hidden h-px bg-brand-100 lg:block">
-            <div className="draw-line h-full bg-gradient-to-r from-brand-500 to-brand-900" />
-          </div>
-          <ol className="relative grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-8">
-            {steps.map(([Icon, t, d], i) => (
-              <li key={t} {...reveal(i, true, 140)} className="group relative rounded-3xl border border-gray-100 bg-white p-4 text-center sm:p-6 shadow-soft transition duration-500 hover:-translate-y-1 hover:shadow-lift lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:hover:translate-y-0 lg:hover:shadow-none">
-                <span className="relative mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-brand-700 shadow-lift ring-1 ring-brand-100 transition duration-500 group-hover:bg-brand-600 group-hover:text-white">
-                  <Icon className="h-7 w-7" strokeWidth={1.6} />
-                  <span className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-brand-900 font-display text-xs font-bold text-white ring-4 ring-white">{i + 1}</span>
+        <SectionHeader center eyebrow="Our process" title="How We Work" id="how-we-work" intro="From your first consultation to company formation, licensing and ongoing corporate support, we guide you through every stage of your ADGM journey." />
+        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          {steps.map(([Icon, t, d, badge], i) => (
+            <li key={t} {...reveal(i % 3, true, 120)} className="group relative flex flex-col overflow-hidden rounded-3xl border border-gray-200/80 bg-white p-6 shadow-soft transition duration-500 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift">
+              <span className="pointer-events-none absolute -right-1 -top-3 select-none font-display text-[4.5rem] font-extrabold leading-none text-brand-50 transition duration-500 group-hover:text-brand-100" aria-hidden="true">{i + 1}</span>
+              <span className="relative mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-700 ring-1 ring-brand-100 transition duration-500 group-hover:bg-brand-600 group-hover:text-white">
+                <Icon className="h-6 w-6" strokeWidth={1.7} />
+              </span>
+              <h3 className="relative mb-2 text-lg leading-snug">
+                <span className="mr-1.5 text-brand-600">{i + 1}.</span>{t}
+              </h3>
+              <p className="relative text-[15px] leading-relaxed text-body/90 [&]:!text-left">{d}</p>
+              {badge && (
+                <span className={`relative mt-4 inline-flex w-fit items-center rounded-full px-3 py-1 text-xs font-bold ${badge === 'Free' ? 'bg-brand-600 text-white' : 'bg-amber-50 text-amber-800 ring-1 ring-amber-200'}`}>
+                  {badge}
                 </span>
-                <h3 className="mb-2 text-[15px] sm:text-lg">{t}</h3>
-                <p className="text-[13px] text-body/90 sm:text-[15px]">{d}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
+              )}
+              <span className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-brand-500 to-brand-700 transition duration-500 group-hover:scale-x-100" aria-hidden="true" />
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )
