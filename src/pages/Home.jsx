@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Globe2 } from 'lucide-react'
+import { ArrowRight, Blocks, Briefcase, Globe2, HeartHandshake, Landmark, Layers, Rocket, TrendingUp } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
@@ -16,6 +16,18 @@ import { L } from '../components/InlineLink'
 import { reveal } from '../components/Reveal'
 import { faqSchema, localBusinessSchema } from '../schema'
 import { business } from '../siteConfig'
+
+
+// Company setup cards on the home page (each opens the Company Formation page)
+const companyStructures = [
+  { icon: Rocket, title: 'Tech Start-Up', text: 'Company formation for technology start-ups, innovation ventures and emerging digital businesses.', to: '/adgm-company-formation' },
+  { icon: Layers, title: 'Special Purpose Vehicle (SPV)', text: 'Establishing SPVs to hold shares, assets, property and investments for specific purposes.', to: '/adgm-company-formation' },
+  { icon: Briefcase, title: 'Open / Closed-Ended Investment Company', text: 'Corporate structures for investment activities, portfolio management and asset holding.', to: '/adgm-company-formation' },
+  { icon: TrendingUp, title: 'Investment Fund', text: 'Fund establishment and structuring support for investment managers and institutional investors.', to: '/adgm-company-formation' },
+  { icon: Landmark, title: 'Foundation', text: 'Foundation structures for wealth management, asset protection and family succession planning.', to: '/adgm-company-formation' },
+  { icon: Blocks, title: 'DLT Foundation', text: 'Foundation structures designed for blockchain projects, decentralised governance and digital assets.', to: '/adgm-company-formation' },
+  { icon: HeartHandshake, title: 'Social Enterprises', text: 'Business structures for organisations focused on social impact, sustainability and community development.', to: '/adgm-company-formation' },
+]
 
 const faqs = [
   { q: 'What does Bayana do in ADGM?', a: 'Bayana handles ADGM company formation, licensing, DED-to-ADGM conversions, visas, corporate filings, office space, notary and document services for financial, non-financial and retail businesses.' },
@@ -43,9 +55,9 @@ function Home() {
           id="company-setup"
           eyebrow="Company setup"
           title="ADGM Company Setup Services"
-          intro={<>From <L to="/adgm-company-formation">ADGM company formation</L> to special structures, we set up the right entity for your business — financial, non-financial or retail.</>}
-          slugs={['adgm-company-formation']}
-          cols="lg:grid-cols-1"
+          intro={<>From <L to="/adgm-company-formation">Financial</L>, <L to="/adgm-company-formation">Non-Financial</L> and <L to="/adgm-company-formation">Retail</L> to special arrangements, we set up the right entity for your business.</>}
+          items={companyStructures}
+          cols="lg:grid-cols-4"
         />
         <Services
           tint
