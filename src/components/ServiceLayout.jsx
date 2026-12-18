@@ -643,8 +643,16 @@ function ServiceLayout({ service }) {
           </aside>
 
           <div className="min-w-0">
-                               {s.sectionsIntro && <p className="text-lg font-medium text-ink md:text-xl">{s.sectionsIntro}</p>}
-            {s.sections.map((sec, si) => (
+            {s.compact && s.sections.map((sec, si) => (
+              <section key={sec.h2} className="border-b border-gray-100 py-5 first:pt-0 last:border-0" aria-labelledby={slugify(sec.h2)}>
+                <div {...reveal(0)} className="flex items-center gap-4">
+                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-sm font-bold ${t.stepNum}`}>{String(si + 1).padStart(2, '0')}</span>
+                  <h2 id={slugify(sec.h2)} className="text-xl leading-snug md:text-2xl">{sec.h2}</h2>
+                </div>
+                {sec.text && <div {...reveal(1)} className="prose-bayana mt-2 max-w-3xl pl-14 [&_p]:!text-left text-base leading-relaxed text-body/90 md:text-[17px]">{verifyText(sec.text)}</div>}
+              </section>
+            ))}
+            {!s.compact && s.sections.map((sec, si) => (
                             <section key={sec.h2} className="border-b border-gray-100 py-8 first:pt-0 last:border-0 md:py-9" aria-labelledby={slugify(sec.h2)}>
                 <div {...reveal(0)} className="mb-5">
                   <p className={`mb-2 flex items-center gap-3 font-display text-xs font-bold uppercase tracking-[.2em] ${t.label}`}>
@@ -691,21 +699,12 @@ function ServiceLayout({ service }) {
             {/* 4. How it works */}
             {s.steps && (
               <section className={`mt-6 rounded-[2rem] p-6 md:p-10 ${t.steps}`} aria-labelledby={slugify(s.steps.h2)}>
-                <h2 id={slugify(s.steps.h2)} {...reveal(0)} className={`${s.steps.intro ? 'mb-3' : 'mb-8'} text-2xl md:text-[2rem] ${t.steps.includes('text-white') ? 'text-white' : ''}`}>{s.steps.h2}</h2>
-                {s.steps.intro && <p className="mb-8 max-w-2xl opacity-80">{s.steps.intro}</p>}
+                <h2 id={slugify(s.steps.h2)} {...reveal(0)} className={`mb-8 text-2xl md:text-[2rem] ${t.steps.includes('text-white') ? 'text-white' : ''}`}>{s.steps.h2}</h2>
                 <ol className="relative grid gap-x-8 gap-y-4 md:grid-cols-2">
-                  {s.steps.items.map((step, i) => typeof step === 'string' ? (
+                  {s.steps.items.map((step, i) => (
                     <li key={step} {...reveal(i, 'left', 90)} className={`flex items-center gap-4 rounded-2xl p-4 ring-1 transition ${t.stepItem}`}>
                       <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display font-bold ${t.stepNum}`}>{i + 1}</span>
                       <span className="font-medium">{step}</span>
-                    </li>
-                  ) : (
-                    <li key={step.t} {...reveal(i, 'left', 90)} className={`flex items-start gap-4 rounded-2xl p-4 ring-1 transition ${t.stepItem}`}>
-                      <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display font-bold ${t.stepNum}`}>{String(i + 1).padStart(2, '0')}</span>
-                      <span>
-                        <h3 className={`text-base font-semibold leading-snug ${t.steps.includes('text-white') ? 'text-white' : ''}`}>{step.t}</h3>
-                        <p className="mt-1 text-sm leading-relaxed opacity-80">{step.d}</p>
-                      </span>
                     </li>
                   ))}
                 </ol>
