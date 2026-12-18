@@ -1,40 +1,43 @@
 import ServiceLayout from '../components/ServiceLayout'
-import { L } from '../components/InlineLink'
 
-// Blueprint page 18 — /adgm-courts-notary
-// Main keyword: ADGM notary public
+// /adgm-courts-notary — Legal & Document Services
 // Edit this page's text, FAQs and links in the object below. Layout is in components/ServiceLayout.jsx.
 const service = {
   id: 18,
   slug: 'adgm-courts-notary',
-  keyword: 'ADGM notary public',
-  title: 'ADGM Notary Public Services: POA & Resolutions | Bayana',
+  keyword: 'ADGM Courts notary',
+  title: 'Notary & Document Notarisation Services in ADGM | Bayana',
   description:
-    'Notarise powers of attorney, board resolutions, declarations and contracts at the ADGM Courts Notary Public. Preparation, translation and eCourts booking.',
-  h1: 'ADGM Courts Notary Public Assistance',
-   intro: (
+    'Notarisation of corporate and personal documents, specimen signatures, declarations and powers of attorney through ADGM Courts Notary Public.',
+  h1: 'Notary & Document Notarisation Services',
+  intro: (
     <p>
-      ADGM Courts notary public services — we prepare and coordinate your powers of attorney, resolutions and
-      declarations, often alongside <L to="legal-translation-attestation-abu-dhabi">legal translation in Abu Dhabi</L>.
+      We coordinate notarisation services for individuals and businesses through the relevant notary channels, including ADGM Courts Notary Public services. Whether you require documents to be notarised for legal, corporate or personal purposes, our team assists with document preparation, verification and the notarisation process.
     </p>
   ),
   sections: [
-    { h2: 'Documents We Prepare for Notarisation', bullets: ['Powers of attorney', 'Board resolutions', 'Memoranda of association', 'Declarations', 'Contracts', 'Specimen signatures', 'Other documents'] },
-    { h2: 'What the ADGM Notary Public Does', bullets: ['Notarisation required by law or requested by clients', 'Specimen signature verification', 'Document date verification', 'Declarations and affirmations'] },
-    { h2: 'How We Help', bullets: ['Document preparation', 'Arabic–English translation', 'Certified legal translation', 'Submission on the ADGM eCourts platform', 'Appointment booking', 'In-person or video-call appointments'] },
-    { h2: 'Signing for a Company', text: <p>Directors may need evidence of authority to sign, such as a board resolution.</p> },
+    {
+      h2: 'What We Cover',
+      bullets: [
+        'Notarisation of corporate and personal documents',
+        'Specimen signature notarisation',
+        'Verification of document dates',
+        'Notarisation of declarations and affirmations',
+        'Powers of attorney and corporate resolutions, where applicable',
+        'Document preparation and review',
+        'Coordination of appointments and notarisation procedures',
+      ],
+    },
   ],
   steps: null,
-  note: 'Notarisation is performed by the ADGM Courts Notary Public.',
   audience: 'Companies and individuals who need documents notarised for use in the UAE or abroad.',
   faqs: [
     { q: 'Can I notarise a power of attorney at ADGM Courts?', a: 'Yes, powers of attorney are among the documents the ADGM Courts Notary Public handles.' },
     { q: 'Can the notary appointment be by video call?', a: 'Yes, in-person and video-call appointments are available.' },
     { q: 'What does a director need to sign for a company?', a: 'Usually evidence of authority, such as a board resolution.' },
     { q: 'Is translation needed?', a: 'It depends on the document and where it will be used. We arrange certified translation where needed.' },
-    { q: 'What is the ADGM Court and what does it handle?', a: 'ADGM Courts handle civil, commercial, employment and property disputes, small claims and e-filing, and provide notary and wills services.' },
   ],
-  related: ['legal-translation-attestation-abu-dhabi', 'adgm-non-muslim-will-registration', 'adgm-annual-filings-licence-renewal'],
+  related: ['adgm-non-muslim-will-registration', 'legal-translation-attestation-abu-dhabi', 'document-attestation-legalisation-abu-dhabi'],
   disclaimer: true,
 }
 
