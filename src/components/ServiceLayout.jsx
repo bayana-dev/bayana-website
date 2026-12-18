@@ -649,7 +649,7 @@ function ServiceLayout({ service }) {
                   <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-sm font-bold ${t.stepNum}`}>{String(si + 1).padStart(2, '0')}</span>
                   <h2 id={slugify(sec.h2)} className="text-xl leading-snug md:text-2xl">{sec.h2}</h2>
                 </div>
-                {sec.text && <div {...reveal(1)} className="prose-bayana mt-2 max-w-3xl pl-14 [&_p]:!text-left text-base leading-relaxed text-body/90 md:text-[17px]">{verifyText(sec.text)}</div>}
+                {sec.text && <div {...reveal(1)} className="prose-bayana mt-2 pl-14 [&_p]:!text-justify text-base leading-relaxed text-body/90 md:text-[17px]">{verifyText(sec.text)}</div>}
               </section>
             ))}
             {!s.compact && s.sections.map((sec, si) => (
