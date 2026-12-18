@@ -51,8 +51,8 @@ function Home() {
           tint
           id="corporate-services"
           eyebrow="After registration"
-          title="Corporate & Compliance Services"
-          intro={<>Stay compliant every year with <L to="/adgm-annual-filings-licence-renewal">ADGM licence renewal</L> and filings, handle portals, visas and letters, or close properly.</>}
+          title="Ongoing Corporate & Compliance Services"
+          intro="Stay compliant throughout your business journey with timely annual renewals, regulatory filings and updates to your company structure and records."
           slugs={['adgm-annual-filings-licence-renewal', 'adgm-immigration-portal-registration', 'adgm-real-estate-portal-registration', 'adgm-establishment-card-e-channel', 'adgm-visas-work-permits', 'adgm-corporate-letters-noc-permits', 'adgm-aml-dnfbp-compliance', 'adgm-company-closure']}
           cols="lg:grid-cols-4"
         />
