@@ -88,7 +88,7 @@ for (const route of ALL_ROUTES) {
 console.log(`\nPrerendering complete: ${ALL_ROUTES.length} routes (${posts.length} blog posts) + 404 page.`)
 
 // ---- sitemap.xml: indexable pages + published blog posts ----
-const PRIORITY = { '/': '1.0', '/adgm-company-formation': '0.9', '/ded-to-adgm-licence-conversion': '0.9', '/blogs': '0.7', '/contact': '0.6', '/privacy-policy': '0.3', '/terms': '0.3' }
+const PRIORITY = { '/': '1.0', '/adgm-company-formation': '0.9', '/blogs': '0.7', '/contact': '0.6', '/privacy-policy': '0.3', '/terms': '0.3' }
 const today = new Date().toISOString().split('T')[0]
 const entries = [
   ...STATIC_ROUTES.map((r) => ({ loc: r, lastmod: today, priority: PRIORITY[r] || '0.8' })),
