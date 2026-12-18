@@ -162,18 +162,19 @@
 
 
 import { Link } from 'react-router-dom'
-import { ArrowRight, BadgeCheck, Building2, Calculator, CircleCheck, FileCheck2, MapPin, Plane, Sparkles } from 'lucide-react'
+import { ArrowRight, BadgeCheck, Building2, Calculator, CircleCheck, ClipboardList, FileCheck2, IdCard, MapPin, Plane, Sparkles } from 'lucide-react'
 import { business } from '../siteConfig'
 import heroImg from '../assets/adgm-corporate-services-al-reem-island.webp'
 import heroImgMobile from '../assets/adgm-corporate-services-al-reem-island-960.webp'
 
 // The ADGM journey shown on the floating card (from the PDF: licence → establishment card → visas → office)
 const journey = [
-  { icon: FileCheck2, title: 'Company registered', text: 'ADGM Registration Authority' },
-  { icon: BadgeCheck, title: 'Commercial licence issued', text: 'Financial, non-financial or retail' },
+  { icon: ClipboardList, title: 'Business plan drafted', text: 'Activities and structure defined' },
+  { icon: FileCheck2, title: 'Trade name reserved', text: 'With the ADGM Registration Authority' },
   { icon: Building2, title: 'Office & lease on AccessRP', text: <>Via <a href="https://www.aegiscoworking.ae/" target="_blank" rel="noopener" className="font-semibold text-brand-200 transition hover:text-white">Aegis Coworking</a>, Addax Tower</> },
-  { icon: Plane, title: 'Establishment card & visas', text: 'Director, employee & dependent' },
-  
+  { icon: BadgeCheck, title: 'Commercial licence issued', text: 'Financial, non-financial or retail' },
+  { icon: IdCard, title: 'Establishment card & e-channel', text: 'Ready to sponsor visas' },
+  { icon: Plane, title: 'Visas & work permits', text: 'Director, employee & dependent' },
 ]
 
 // Home hero. Hero text and buttons animate with CSS on load (no JS needed → fast LCP)
@@ -275,11 +276,11 @@ function Hero() {
         <div className="relative hidden animate-fade-up [animation-delay:300ms] lg:block">
           <div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-brand-500/30 to-transparent blur-2xl" />
           <div className="glass relative animate-float rounded-[2rem] p-7 shadow-2xl">
-            <div className="mb-6 flex items-center justify-between">
+            <div className="mb-5 flex items-center justify-between">
               <p className="font-display text-lg font-bold">Your ADGM journey</p>
               <span className="rounded-full bg-brand-500/20 px-3 py-1 text-xs font-semibold text-brand-200">One point of contact</span>
             </div>
-            <ol className="relative space-y-5">
+            <ol className="relative space-y-3.5">
               <span className="absolute bottom-4 left-5 top-4 w-px bg-gradient-to-b from-brand-400 to-white/10" aria-hidden="true" />
               {journey.map(({ icon: Icon, title, text }, i) => (
                 <li key={title} className="relative flex animate-fade-up items-center gap-4" style={{ animationDelay: `${520 + i * 140}ms` }}>
@@ -298,7 +299,7 @@ function Hero() {
               href={business.mapLink}
               target="_blank"
               rel="noopener"
-              className="mt-7 flex items-start gap-3 rounded-2xl bg-white/10 p-4 text-sm transition hover:bg-white/15"
+              className="mt-5 flex items-start gap-3 rounded-2xl bg-white/10 p-4 text-sm transition hover:bg-white/15"
             >
               <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand-300" />
               <span>
@@ -314,18 +315,3 @@ function Hero() {
 }
 
 export default Hero
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
