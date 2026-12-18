@@ -118,6 +118,7 @@
 
 
 
+
 import ServiceLayout from '../components/ServiceLayout'
 import { L } from '../components/InlineLink'
 
@@ -184,7 +185,7 @@ const service = {
     { q: 'What happens to my existing visas when I move from DED to ADGM?', a: 'Visas linked to the old licence need to be transferred or updated. We handle this as part of the conversion.' },
     // SPV and foundation
     { q: 'What is an ADGM SPV?', a: 'A special purpose vehicle: a company set up to hold specific assets or liabilities separately.' },
-    { q: 'Does an SPV or foundation need a CSP?', a: <>Non-exempt SPVs must appoint a licensed CSP, and foundations generally need a registered address through one. See <L to="adgm-csp-registered-office">ADGM company service provider</L>. (VERIFY)</> },
+    { q: 'Does an SPV or foundation need a CSP?', a: <>Non-exempt SPVs must appoint a licensed CSP, and foundations generally need a registered address through one. (VERIFY)</> },
     { q: 'Who can set up an ADGM foundation?', a: 'Individuals and companies can act as founder, subject to ADGM rules. Foundations are often used for asset protection, family succession and holding SPVs. (VERIFY)' },
   ],
   related: ['adgm-office-space-lease', 'adgm-visa-work-permit', 'adgm-annual-filings-licence-renewal'],
