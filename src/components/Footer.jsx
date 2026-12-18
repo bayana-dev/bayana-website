@@ -7,11 +7,15 @@ import { FacebookIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon } from './Icons
 // Compact footer. Still links every page on the site (internal-linking rule: no page more than 3 clicks from home)
 const byGroup = (...groups) => services.filter((s) => groups.includes(s.group)).map((s) => ({ to: `/${s.slug}`, label: s.short }))
 const columns = [
-  { title: 'Company Setup', links: [...byGroup('Company Setup'), { to: '/uae-free-zone-company-setup', label: 'Other UAE Free Zones' }] },
-  { title: 'Corporate & Legal', links: [...byGroup('Corporate Services'), ...byGroup('Legal & Documents')] },
+  { title: 'Corporate & Compliance', links: byGroup('Corporate Services') },
+  { title: 'Visa & Office Solutions', links: byGroup('Visa & Office') },
   {
-    title: 'Visa, Office & Company',
-                links: [...byGroup('Visa & Office'), { to: '/about', label: 'About Bayana' }, { to: '/blogs', label: 'Blog' }, { to: '/cost-calculator', label: 'Cost Calculator' }, { to: '/contact', label: 'Contact Us' }],
+    title: 'Company Setup & Legal',
+    links: [...byGroup('Company Setup'), { to: '/uae-free-zone-company-setup', label: 'Other UAE Free Zones' }, ...byGroup('Legal & Documents')],
+  },
+  {
+    title: 'Bayana',
+    links: [{ to: '/about', label: 'About Bayana' }, { to: '/blogs', label: 'Blog' }, { to: '/cost-calculator', label: 'Cost Calculator' }, { to: '/contact', label: 'Contact Us' }],
   },
 ]
 
@@ -25,9 +29,9 @@ function Footer() {
     <footer className="relative isolate overflow-hidden bg-brand-950 text-[13px] text-brand-50/75">
       <div className="bg-grid-light mask-fade absolute inset-0 -z-10 opacity-50" />
 
-      <div className="container grid grid-cols-2 gap-x-6 gap-y-8 py-10 md:grid-cols-3 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-8">
+      <div className="container grid grid-cols-2 gap-x-6 gap-y-8 py-12 md:grid-cols-4 lg:grid-cols-[1.4fr_1.1fr_1fr_1fr_.7fr] lg:gap-8">
         {/* Brand + NAP — must match Google Business Profile exactly */}
-        <div className="col-span-2 md:col-span-3 lg:col-span-1">
+        <div className="col-span-2 md:col-span-4 lg:col-span-1">
           <Link to="/" className="inline-block rounded-xl bg-white px-2.5 py-1.5">
             <img src={logo} alt="Bayana Global Limited logo" width="290" height="64" className="h-7 w-auto" loading="lazy" />
           </Link>
@@ -54,13 +58,16 @@ function Footer() {
           </div>
         </div>
 
-        {columns.map((col, i) => (
-          <div key={col.title} className={i === 2 ? 'col-span-2 md:col-span-1' : ''}>
-            <h2 className="mb-3 font-display text-[11px] font-bold uppercase tracking-[.14em] text-white">{col.title}</h2>
-            <ul className={`space-y-1.5 ${i === 2 ? 'grid grid-cols-2 items-start gap-x-6 space-y-0 gap-y-1.5 md:block md:space-y-1.5' : ''}`}>
+        {columns.map((col) => (
+          <div key={col.title}>
+            <h2 className="mb-4 font-display text-[11px] font-bold uppercase tracking-[.14em] text-white">
+              {col.title}
+              <span className="mt-2 block h-0.5 w-8 rounded-full bg-brand-500" aria-hidden="true" />
+            </h2>
+            <ul className="space-y-2">
               {col.links.map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="transition hover:text-white">{l.label}</Link>
+                  <Link to={l.to} className="inline-block leading-snug transition duration-200 hover:translate-x-0.5 hover:text-white">{l.label}</Link>
                 </li>
               ))}
             </ul>
