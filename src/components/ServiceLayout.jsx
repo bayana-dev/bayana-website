@@ -643,15 +643,30 @@ function ServiceLayout({ service }) {
           </aside>
 
           <div className="min-w-0">
-            {s.compact && s.sections.map((sec, si) => (
-              <section key={sec.h2} className="border-b border-gray-100 py-5 first:pt-0 last:border-0" aria-labelledby={slugify(sec.h2)}>
-                <div {...reveal(0)} className="flex items-center gap-4">
-                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-sm font-bold ${t.stepNum}`}>{String(si + 1).padStart(2, '0')}</span>
-                  <h2 id={slugify(sec.h2)} className="text-xl leading-snug md:text-2xl">{sec.h2}</h2>
-                </div>
-                {sec.text && <div {...reveal(1)} className="prose-bayana mt-2 pl-14 [&_p]:!text-justify text-base leading-relaxed text-body/90 md:text-[17px]">{verifyText(sec.text)}</div>}
-              </section>
-            ))}
+            {s.compact && (
+              <ol className="relative">
+                {s.sections.map((sec, si) => (
+                  <li key={sec.h2} className="group relative pb-4 pl-14 last:pb-0 md:pl-16">
+                    {/* timeline line joining the numbers */}
+                    {si < s.sections.length - 1 && (
+                      <span aria-hidden="true" className="absolute bottom-0 left-5 top-14 w-0.5 rounded-full bg-gradient-to-b from-brand-300 to-brand-100 md:left-6" />
+                    )}
+                    <span className="absolute left-0 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-brand-700 font-display text-sm font-bold text-white shadow-lift ring-4 ring-white transition duration-300 group-hover:scale-110 group-hover:bg-brand-600 md:h-12 md:w-12 md:text-base">
+                      {String(si + 1).padStart(2, '0')}
+                    </span>
+                    <section
+                      {...reveal(si, 'left', 60)}
+                      aria-labelledby={slugify(sec.h2)}
+                      className="relative overflow-hidden rounded-2xl border border-gray-200/80 bg-white p-5 shadow-soft transition duration-300 group-hover:-translate-y-0.5 group-hover:border-brand-200 group-hover:shadow-lift md:p-6"
+                    >
+                      <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-brand-500 to-brand-700 opacity-0 transition duration-300 group-hover:opacity-100" />
+                      <h2 id={slugify(sec.h2)} className="scroll-mt-28 text-lg leading-snug md:text-xl">{sec.h2}</h2>
+                      {sec.text && <div className="prose-bayana mt-2 text-[15px] leading-relaxed text-body/90 md:text-base [&_p]:!text-left md:[&_p]:!text-justify">{verifyText(sec.text)}</div>}
+                    </section>
+                  </li>
+                ))}
+              </ol>
+            )}
             {!s.compact && s.sections.map((sec, si) => (
                             <section key={sec.h2} className="border-b border-gray-100 py-8 first:pt-0 last:border-0 md:py-9" aria-labelledby={slugify(sec.h2)}>
                 <div {...reveal(0)} className="mb-5">
