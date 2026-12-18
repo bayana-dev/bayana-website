@@ -22,7 +22,7 @@
 
 // // Service buttons, grouped like the website menu
 // const GROUPS = ['Company Setup', 'Corporate Services', 'Visa & Office', 'Legal & Documents', 'Other']
-// const GROUP_LABEL = { 'Corporate Services': 'Corporate & Compliance Services', 'Visa & Office': 'Office space', Other: 'Other UAE setups' }
+// const GROUP_LABEL = { 'Corporate Services': 'Corporate & Compliance Services', 'Visa & Office': 'Visa & Office Solutions', 'Legal & Documents': 'Legal & Document Services', Other: 'Other UAE setups' }
 // const serviceBySlug = Object.fromEntries(services.map((s) => [s.slug, s]))
 
 // // Turn plain text into text + clickable links (bayana.ae links open inside the site)
@@ -325,7 +325,7 @@ const WELCOME = "Hi! I'm Bayana's assistant 👋 Here are the services Bayana pr
 
 // Service buttons, grouped like the website menu
 const GROUPS = ['Company Setup', 'Corporate Services', 'Visa & Office', 'Legal & Documents', 'Other']
-const GROUP_LABEL = { Other: 'Other UAE setups' }
+const GROUP_LABEL = { 'Corporate Services': 'Corporate & Compliance Services', 'Visa & Office': 'Visa & Office Solutions', 'Legal & Documents': 'Legal & Document Services', Other: 'Other UAE setups' }
 const serviceBySlug = Object.fromEntries(services.map((s) => [s.slug, s]))
 
 // Clean up AI formatting: "* point" / "- point" / "• point" lists become 1. 2. 3., and **bold**/# marks are removed
