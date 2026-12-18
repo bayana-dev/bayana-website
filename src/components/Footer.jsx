@@ -10,7 +10,7 @@ const columns = [
   { title: 'Corporate & Compliance', links: byGroup('Corporate Services') },
   { title: 'Visa & Office Solutions', links: byGroup('Visa & Office') },
   {
-    title: 'Company Setup & Legal',
+    title: 'Setup & Legal Services',
     links: [...byGroup('Company Setup'), { to: '/uae-free-zone-company-setup', label: 'Other UAE Free Zones' }, ...byGroup('Legal & Documents')],
   },
   {
