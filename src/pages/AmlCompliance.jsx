@@ -53,29 +53,36 @@
 
 
 import ServiceLayout from '../components/ServiceLayout'
-import { L, Ext } from '../components/InlineLink'
 
-// Blueprint page 21 — /adgm-aml-dnfbp-compliance
-// Main keyword: ADGM DNFBP compliance
+// /adgm-aml-dnfbp-compliance — Corporate & Compliance Services
 // Edit this page's text, FAQs and links in the object below. Layout is in components/ServiceLayout.jsx.
 const service = {
   id: 21,
   slug: 'adgm-aml-dnfbp-compliance',
   keyword: 'ADGM DNFBP compliance',
-  title: 'ADGM AML & DNFBP Compliance Support | Bayana',
+  title: 'ADGM AML & DNFBP Compliance Services | Bayana',
   description:
-    'Need an MLRO, AML policies or goAML registration for your ADGM business? Bayana coordinates compliance services through experienced UAE providers.',
-  h1: 'AML and DNFBP Compliance Support for ADGM Businesses',
-   intro: (
+    'AML/CFT policies, KYC and CDD procedures, risk assessments, MLRO coordination and goAML registration for ADGM businesses.',
+  h1: 'AML & DNFBP Compliance Services',
+  intro: (
     <p>
-      ADGM AML and DNFBP compliance — MLRO support, AML and KYC policies and goAML registration through trusted partners,
-      often set up straight after <L to="adgm-company-formation">ADGM company formation</L>.
+      We assist businesses with establishing and maintaining appropriate Anti-Money Laundering (AML) and compliance procedures in line with applicable regulatory requirements. Our support includes AML documentation, KYC procedures, MLRO coordination and relevant regulatory registrations and filings.
     </p>
   ),
   sections: [
-    { h2: 'Who Is a DNFBP?', text: <p>Designated Non-Financial Businesses and Professions — for example real estate agents, dealers in precious metals and stones, and company service providers. See <Ext href="https://www.adgm.com">ADGM guidance</Ext>. (VERIFY list)</p> },
-    { h2: 'Services We Coordinate', bullets: ['MLRO appointment', 'AML/KYC policies', 'goAML registration', 'Compliance reviews'] },
-    { h2: 'For Financial Firms', text: <p>See <L to="adgm-company-formation">ADGM company formation</L>.</p> },
+    {
+      h2: 'What We Cover',
+      bullets: [
+        'AML/CFT policy and procedure preparation',
+        'KYC and Customer Due Diligence (CDD) procedures',
+        'Risk assessment and compliance documentation',
+        'MLRO support and coordination',
+        'AML compliance self-assessment support',
+        'goAML registration assistance',
+        'Regulatory compliance filings and submissions',
+        'Ongoing AML documentation and compliance support',
+      ],
+    },
   ],
   steps: null,
   note: 'Services are coordinated through partners. Bayana does not act as MLRO.',
@@ -85,7 +92,7 @@ const service = {
     { q: 'What is goAML?', a: 'The UAE Financial Intelligence Unit’s platform for AML reporting.' },
     { q: 'Can you arrange AML policies?', a: 'Yes, through our compliance partners.' },
   ],
-  related: ['adgm-company-formation', 'adgm-annual-filings-licence-renewal', 'adgm-csp-registered-office'],
+  related: ['adgm-annual-filings-licence-renewal', 'adgm-company-formation', 'adgm-company-closure'],
   disclaimer: true,
 }
 
