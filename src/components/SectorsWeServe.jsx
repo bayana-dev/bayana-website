@@ -80,12 +80,14 @@ import SectionHeader from './SectionHeader'
 import { reveal } from './Reveal'
 
 const advantages = [
-  ['Dedicated ADGM focus', 'Financial, non-financial and retail businesses in ADGM are our core work.'],
-  ['1,000+ licence conversion cases', 'Hands-on DED-to-ADGM conversion experience on Al Reem Island.'],
-  ['Incorporation to visa to office in one place', 'One team, one point of contact, no chasing providers.'],
-  ['AccessRP and government-procedure support', 'Lease registration, establishment card and ACCESSADGM.'],
-  ['Notary and court coordination', 'Documents prepared for the ADGM Courts Notary Public.'],
-  ['Network of AML and specialist partners', 'MLRO, translation and attestation through trusted UAE providers.'],
+  ['Prime ADGM Location', 'Based at Addax Tower, Al Reem Island, within the ADGM jurisdiction and conveniently located close to ADGM.'],
+  ['Dedicated ADGM Expertise', 'Specialised support for ADGM financial, non-financial and retail companies, covering licensing and corporate requirements.'],
+  ['1,000+ Licensing Experience', 'Extensive hands-on experience in company incorporations, licence applications and business conversions to ADGM.'],
+  ['Complete Business Setup Support', 'From initial consultation and incorporation to licensing, documentation and post-registration services.'],
+  ['Office & Lease Solutions', 'Flexible office arrangements and registered lease agreements through our sister company, Aegis Coworking Business Center.'],
+  ['AccessRP & Government Support', 'Assistance with AccessRP registration, lease procedures, establishment cards and related government processes.'],
+  ['Legal & Notary Coordination', 'Coordination for ADGM Court notary services, legal documentation, wills, translation and attestation.'],
+  ['AML & Regulatory Compliance', 'AML documentation, KYC procedures, MLRO support and specialist regulatory compliance assistance.'],
 ]
 
 // Home: "Why Choose Bayana" (6 advantages) on a deep-green band
@@ -96,12 +98,12 @@ function SectorsWeServe() {
       <div className="absolute -right-40 top-0 -z-10 h-[520px] w-[520px] animate-drift rounded-full bg-brand-600/25 blur-[130px]" />
       <div className="section container">
         <div>
-          <SectionHeader dark eyebrow="Why Bayana" title="Why Choose Bayana" id="why-bayana" intro="A single point of coordination for establishing and running your business in ADGM." />
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+          <SectionHeader dark eyebrow="Why Bayana" title="Why Choose Bayana?" id="why-bayana" intro="Your ADGM business partner, strategically located in Addax Tower, Al Reem Island, within the ADGM jurisdiction. We bring company formation, office solutions and ongoing corporate support together under one roof." />
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
             {advantages.map(([t, d], i) => (
               <li key={t} {...reveal(i % 2, true, 120)} className="glass group rounded-2xl p-4 transition sm:p-5 duration-500 hover:-translate-y-1 hover:bg-white/15">
                 <span className="mb-3 flex h-8 w-8 items-center justify-center rounded-full bg-brand-500 text-brand-950 transition group-hover:scale-110">
-                  <Check className="h-4 w-4" strokeWidth={3} />
+                  <span className="font-display text-xs font-bold">{String(i + 1).padStart(2, '0')}</span>
                 </span>
                 <h3 className="mb-1 text-base text-white">{t}</h3>
                 <p className="text-sm leading-relaxed text-brand-50/70">{d}</p>
