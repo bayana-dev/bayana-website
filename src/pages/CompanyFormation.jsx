@@ -149,8 +149,7 @@ const service = {
   intro: (
     <p>
       Bayana provides end-to-end consultation and <strong>company formation services in ADGM</strong>, supporting{' '}
-      <L to="adgm-financial-services-company-setup">financial</L>, <L to="adgm-non-financial-company-setup">non-financial</L>{' '}
-      and <L to="adgm-retail-licence">retail</L> businesses. From selecting the right business structure and activities to
+      financial, non-financial and retail businesses. From selecting the right business structure and activities to
       documentation, licensing and Registration Authority coordination, we help you establish your business with confidence.
     </p>
   ),
@@ -159,15 +158,36 @@ const service = {
   sections: STEPS.map((step) => ({ h2: step.t, text: <p>{step.d}</p> })),
   audience:
     'Entrepreneurs, investors, family offices and growing companies that want an ADGM company with one point of contact for licence, visas and office.',
+  // FAQs: company formation + the merged Financial, Non-Financial, Retail, DED conversion, SPV and Foundation pages
   faqs: [
+    // General formation
     { q: 'What documents do I need to form an ADGM company?', a: 'Typically passport copies and KYC documents for shareholders and directors, proof of address, a business plan or activity description and a registered office arrangement. We send you an exact checklist for your structure. (VERIFY)' },
     { q: 'How long does ADGM registration take?', a: 'It depends on the structure, activity and how quickly documents are ready. We give you a realistic timeline at the consultation. (VERIFY typical timeline)' },
     { q: 'Can I set up without visiting the UAE?', a: 'Much of the process can be done remotely with properly certified documents. Some later steps, such as visa medicals and Emirates ID, need you in the UAE. (VERIFY)' },
     { q: 'Do I need a local partner?', a: 'No. ADGM allows 100% foreign ownership, subject to applicable requirements.' },
-    { q: 'What happens after the licence is issued?', a: 'Next come the establishment card, e-channel registration and visas, followed by yearly filings and licence renewal. Bayana handles all of these.' },
     { q: 'What types of companies can be registered in ADGM?', a: 'Common forms include companies limited by shares, special purpose vehicles (SPVs) and foundations, among others.' },
+    { q: 'What happens after the licence is issued?', a: 'Next come the establishment card, e-channel registration and visas, followed by yearly filings and licence renewal. Bayana handles all of these.' },
+    { q: 'Can I add activities later?', a: <>Yes, through a licence amendment. See <L to="adgm-annual-filings-licence-renewal">ADGM company amendments</L>.</> },
+    // Financial
+    { q: 'Do financial firms need FSRA approval in ADGM?', a: 'Regulated financial activities generally need FSRA permission in addition to the commercial licence. Your regulatory adviser confirms what applies. (VERIFY)' },
+    { q: 'Does Bayana submit the FSRA application?', a: 'No. The FSRA application is handled by your regulatory consultant or lawyer. We handle the corporate setup and coordinate with them.' },
+    { q: 'Can you arrange an MLRO?', a: <>Yes — we arrange MLRO and compliance providers through our partners. See <L to="adgm-aml-dnfbp-compliance">ADGM AML and DNFBP compliance</L>.</> },
+    // Non-financial
+    { q: 'What is a Category B licence in ADGM?', a: 'It is the ADGM licence category for non-financial activities — consultancies, technology, holding, trading and professional services companies. Financial (FSRA-regulated) and retail activities follow their own routes. (VERIFY category labels)' },
+    { q: 'How many visas can my company get?', a: <>It depends on your registered office arrangement. See <L to="adgm-office-space-lease">ADGM office space and visa quota</L>.</> },
+    // Retail
+    { q: 'Do shops on Al Reem Island need an ADGM licence?', a: 'Yes. Al Reem Island falls under ADGM, so businesses operating there need ADGM licensing.' },
+    { q: 'Do I need to register my lease on AccessRP?', a: 'Yes, lease registration on AccessRP is part of the process, and we handle it for you.' },
+    // DED to ADGM conversion
+    { q: 'Can Bayana convert my Abu Dhabi DED licence to ADGM?', a: 'Yes. We have assisted with 1,000+ conversions and related cases for Al Reem Island businesses, covering the licence, lease, establishment card and visa transfer.' },
+    { q: 'Is my DED activity available in ADGM?', a: 'Most activities have an ADGM equivalent, but some do not map directly. We check yours before applying.' },
+    { q: 'What happens to my existing visas when I move from DED to ADGM?', a: 'Visas linked to the old licence need to be transferred or updated. We handle this as part of the conversion.' },
+    // SPV and foundation
+    { q: 'What is an ADGM SPV?', a: 'A special purpose vehicle: a company set up to hold specific assets or liabilities separately.' },
+    { q: 'Does an SPV or foundation need a CSP?', a: <>Non-exempt SPVs must appoint a licensed CSP, and foundations generally need a registered address through one. See <L to="adgm-csp-registered-office">ADGM company service provider</L>. (VERIFY)</> },
+    { q: 'Who can set up an ADGM foundation?', a: 'Individuals and companies can act as founder, subject to ADGM rules. Foundations are often used for asset protection, family succession and holding SPVs. (VERIFY)' },
   ],
-  related: ['adgm-office-space-lease', 'adgm-visa-work-permit', 'ded-to-adgm-licence-conversion'],
+  related: ['adgm-office-space-lease', 'adgm-visa-work-permit', 'adgm-annual-filings-licence-renewal'],
   disclaimer: true,
 }
 
