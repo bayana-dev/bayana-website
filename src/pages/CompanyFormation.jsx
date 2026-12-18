@@ -115,12 +115,29 @@
 
 
 
+
+
+
 import ServiceLayout from '../components/ServiceLayout'
 import { L } from '../components/InlineLink'
 
 // Blueprint page 6 — /adgm-company-formation
 // Main keyword: ADGM company formation
 // Edit this page's text, FAQs and links in the object below. Layout is in components/ServiceLayout.jsx.
+// The 10 formation steps shown on the page
+const STEPS = [
+  { t: 'Initial Consultation & Business Requirements', d: 'Understanding your business objectives, proposed activities, ownership structure and ADGM incorporation requirements.' },
+  { t: 'Business Plan & Activity Selection', d: 'Preparation of the business plan, selection of suitable business activities and identification of applicable regulatory requirements.' },
+  { t: 'Company Structure & Type Selection', d: 'Guidance on selecting the appropriate ADGM legal structure and company type based on your business requirements.' },
+  { t: 'Trade Name Reservation', d: 'Name availability checks, selection and reservation of your proposed company name with ADGM.' },
+  { t: 'Incorporation Documents Preparation', d: 'Preparation and review of incorporation forms, declarations, resolutions and other required corporate documents.' },
+  { t: 'KYC Documentation & Verification', d: 'Collection, review and verification of shareholder, director, authorised signatory and beneficial owner KYC documents.' },
+  { t: 'Articles of Association & Corporate Documents', d: 'Preparation of standard, amended or bespoke Articles of Association, including bilingual English-Arabic documentation through our legal support team.' },
+  { t: 'Registered Office & Lease Arrangement', d: 'Arrangement of suitable office space and registered lease agreement through our sister company, Aegis Coworking Business Center.' },
+  { t: 'Application Submission & Regulatory Follow-up', d: 'Submission of the complete application to the ADGM Registration Authority, coordination of additional requirements and follow-up throughout the review process.' },
+  { t: 'Commercial Licence Issuance', d: 'Coordination of final approvals and completion of the incorporation process leading to the issuance of your ADGM commercial licence.' },
+]
+
 const service = {
   id: 6,
   slug: 'adgm-company-formation',
@@ -142,27 +159,24 @@ const service = {
       h2: 'ADGM Company Formation',
       text: (
         <>
-          <p>A structured process from initial consultation to commercial licence issuance.</p>
-          <h3>01. Initial Consultation &amp; Business Requirements</h3>
-          <p>Understanding your business objectives, proposed activities, ownership structure and ADGM incorporation requirements.</p>
-          <h3>02. Business Plan &amp; Activity Selection</h3>
-          <p>Preparation of the business plan, selection of suitable business activities and identification of applicable regulatory requirements.</p>
-          <h3>03. Company Structure &amp; Type Selection</h3>
-          <p>Guidance on selecting the appropriate ADGM legal structure and company type based on your business requirements.</p>
-          <h3>04. Trade Name Reservation</h3>
-          <p>Name availability checks, selection and reservation of your proposed company name with ADGM.</p>
-          <h3>05. Incorporation Documents Preparation</h3>
-          <p>Preparation and review of incorporation forms, declarations, resolutions and other required corporate documents.</p>
-          <h3>06. KYC Documentation &amp; Verification</h3>
-          <p>Collection, review and verification of shareholder, director, authorised signatory and beneficial owner KYC documents.</p>
-          <h3>07. Articles of Association &amp; Corporate Documents</h3>
-          <p>Preparation of standard, amended or bespoke Articles of Association, including bilingual English-Arabic documentation through our legal support team.</p>
-          <h3>08. Registered Office &amp; Lease Arrangement</h3>
-          <p>Arrangement of suitable office space and registered lease agreement through our sister company, Aegis Coworking Business Center.</p>
-          <h3>09. Application Submission &amp; Regulatory Follow-up</h3>
-          <p>Submission of the complete application to the ADGM Registration Authority, coordination of additional requirements and follow-up throughout the review process.</p>
-          <h3>10. Commercial Licence Issuance</h3>
-          <p>Coordination of final approvals and completion of the incorporation process leading to the issuance of your ADGM commercial licence.</p>
+          <p className="!mb-7 !text-left text-lg font-medium text-ink">
+            A structured process from initial consultation to commercial licence issuance.
+          </p>
+          <ol className="relative space-y-4">
+            {/* vertical line joining the step numbers */}
+            <span aria-hidden="true" className="absolute bottom-6 left-[1.4rem] top-6 w-px bg-gradient-to-b from-brand-300 via-brand-200 to-transparent md:left-[1.65rem]" />
+            {STEPS.map((step, i) => (
+              <li key={step.t} className="relative flex gap-4 md:gap-5">
+                <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-700 font-display text-sm font-bold text-white shadow-lift ring-4 ring-white md:h-[3.3rem] md:w-[3.3rem] md:text-base">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div className="flex-1 rounded-2xl border border-gray-200/80 bg-white p-4 shadow-soft transition duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-lift md:p-5">
+                  <h3 className="text-[17px] leading-snug md:text-lg">{step.t}</h3>
+                  <p className="!mb-0 !text-left mt-1.5 text-[15px] leading-relaxed text-body/85 md:text-base">{step.d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </>
       ),
     },
