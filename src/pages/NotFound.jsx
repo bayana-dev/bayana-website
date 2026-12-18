@@ -63,7 +63,7 @@ function NotFound() {
             <p className="text-gradient animate-fade-up font-display text-8xl font-extrabold md:text-9xl">404</p>
             <h1 className="mt-4 animate-fade-up text-3xl [animation-delay:100ms] md:text-4xl">Page not found</h1>
             <p className="mt-3 animate-fade-up [animation-delay:180ms]">The page may have moved. Try one of our main services:</p>
-            <div className="mt-12 text-left"><CardGrid slugs={['adgm-company-formation', 'adgm-csp-registered-office', 'adgm-visa-work-permit', 'adgm-office-space-lease', 'adgm-annual-filings-licence-renewal', 'adgm-courts-notary']} /></div>
+            <div className="mt-12 text-left"><CardGrid slugs={['adgm-company-formation', 'adgm-establishment-card-e-channel', 'adgm-visa-work-permit', 'adgm-office-space-lease', 'adgm-annual-filings-licence-renewal', 'adgm-courts-notary']} /></div>
             <Link to="/" className="btn-primary mt-12"><ArrowLeft className="h-4 w-4" /> Back to home</Link>
           </div>
         </section>
