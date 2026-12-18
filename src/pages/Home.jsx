@@ -58,10 +58,10 @@ function Home() {
         />
         <Services
           id="visas-office"
-          eyebrow="Visa & office"
-          title="Visa & Office Solutions"
-          intro={<>Office facilities are available through our sister company{' '}
-            <a href={business.partner.url} target="_blank" rel="noopener" className="font-semibold text-brand-800 transition hover:text-brand-950">{business.partner.name}</a> at Addax Tower — so your licence, lease and visa quota line up from day one.</>}
+          eyebrow="Visas & office solutions"
+          title="ADGM Visa & Office Solutions"
+          intro={<>Visa quota is allocated in accordance with ADGM requirements and the registered lease agreement. Through our sister company,{' '}
+            <a href={business.partner.url} target="_blank" rel="noopener" className="font-semibold text-brand-800 transition hover:text-brand-950">{business.partner.name}</a> at Addax Tower, we provide flexible office and desk solutions with registered lease agreements to meet your business requirements.</>}
           slugs={['adgm-visa-work-permit', 'adgm-work-permit', 'adgm-office-space-lease', 'adgm-lease-registration']}
           cols="lg:grid-cols-4"
         />
