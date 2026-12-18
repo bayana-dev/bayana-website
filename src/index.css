@@ -49,6 +49,11 @@
   .card {
     @apply relative rounded-3xl border border-gray-200/80 bg-white p-6 shadow-soft transition duration-500 ease-out md:p-7;
   }
+  /* Service cards (home sections, related pages) */
+  .svc-card {
+    @apply relative flex h-full flex-col overflow-hidden rounded-3xl border border-gray-200/80 bg-white p-6 shadow-soft
+      transition duration-500 ease-out hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-lift;
+  }
   .card-hover { @apply hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-lift; }
   .glass { @apply border border-white/15 bg-white/10 backdrop-blur-xl; }
 
