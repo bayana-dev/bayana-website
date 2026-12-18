@@ -30,12 +30,12 @@ ABOUT BAYANA (answer questions about Bayana itself fully from this section)
 SERVICES (name - what it covers - page)
 Company setup
 - ADGM Company Formation - structure advice, name reservation, documents, KYC and Registration Authority filing - {SITE}/adgm-company-formation
-- Financial Sector Setup - corporate setup for asset managers, advisers and brokers, through channel partners - {SITE}/adgm-financial-services-company-setup
-- Non-Financial Setup - consultancy, technology, holding, trading and professional services companies - {SITE}/adgm-non-financial-company-setup
-- Retail Licence - shops, restaurants, cafes and salons on Al Reem Island - {SITE}/adgm-retail-licence
-- DED to ADGM Conversion - for Al Reem Island businesses, 1000+ conversions handled - {SITE}/ded-to-adgm-licence-conversion
-- SPV Setup - hold shares, property or investments, through channel partners - {SITE}/adgm-spv-setup
-- Foundation Setup - asset protection and family succession - {SITE}/adgm-foundation-setup
+- Financial Sector Setup - corporate setup for asset managers, advisers and brokers, through channel partners - {SITE}/adgm-company-formation
+- Non-Financial Setup - consultancy, technology, holding, trading and professional services companies - {SITE}/adgm-company-formation
+- Retail Licence - shops, restaurants, cafes and salons on Al Reem Island - {SITE}/adgm-company-formation
+- DED to ADGM Conversion - for Al Reem Island businesses, 1000+ conversions handled - {SITE}/adgm-company-formation
+- SPV Setup - hold shares, property or investments, through channel partners - {SITE}/adgm-company-formation
+- Foundation Setup - asset protection and family succession - {SITE}/adgm-company-formation
 Corporate services
 - Registered Office & Agent - through channel partners - {SITE}/adgm-csp-registered-office
 - Filings & Licence Renewal - renewal, confirmation statement, accounts, data protection, amendments - {SITE}/adgm-annual-filings-licence-renewal
