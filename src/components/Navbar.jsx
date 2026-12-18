@@ -367,7 +367,7 @@ function Navbar() {
               href={whatsappLink()}
               target="_blank"
               rel="noopener"
-             className="hidden whitespace-nowrap px-2 text-[clamp(13.5px,calc(1.456vw_-_4.9px),15px)] font-semibold tracking-wide text-ink transition hover:text-brand-700 md:inline"
+             className="hidden whitespace-nowrap px-2 text-[clamp(13.5px,calc(1.456vw_-_4.9px),15px)] font-semibold tracking-wide text-ink transition hover:text-brand-700 md:inline xl:hidden min-[1700px]:inline"
               aria-label={`WhatsApp Bayana on ${business.phone}`}
               data-track="whatsapp"
             >
@@ -467,18 +467,3 @@ function Navbar() {
 }
 
 export default Navbar
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
