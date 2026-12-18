@@ -661,7 +661,7 @@ function ServiceLayout({ service }) {
                     >
                       <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-brand-500 to-brand-700 opacity-0 transition duration-300 group-hover:opacity-100" />
                       <h2 id={slugify(sec.h2)} className="scroll-mt-28 text-lg leading-snug md:text-xl">{sec.h2}</h2>
-                      {sec.text && <div className="prose-bayana mt-2 text-[15px] leading-relaxed text-body/90 md:text-base [&_p]:!text-left md:[&_p]:!text-justify">{verifyText(sec.text)}</div>}
+                      {sec.text && <div className="prose-bayana mt-2 text-[15px] leading-relaxed text-body/90 md:text-base [&_p]:!text-left ">{verifyText(sec.text)}</div>}
                     </section>
                   </li>
                 ))}
