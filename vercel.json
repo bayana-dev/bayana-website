@@ -53,6 +53,36 @@
       "source": "/services",
       "destination": "/adgm-company-formation",
       "permanent": true
+    },
+    {
+      "source": "/adgm-financial-services-company-setup",
+      "destination": "/adgm-company-formation",
+      "permanent": true
+    },
+    {
+      "source": "/adgm-non-financial-company-setup",
+      "destination": "/adgm-company-formation",
+      "permanent": true
+    },
+    {
+      "source": "/adgm-retail-licence",
+      "destination": "/adgm-company-formation",
+      "permanent": true
+    },
+    {
+      "source": "/ded-to-adgm-licence-conversion",
+      "destination": "/adgm-company-formation",
+      "permanent": true
+    },
+    {
+      "source": "/adgm-spv-setup",
+      "destination": "/adgm-company-formation",
+      "permanent": true
+    },
+    {
+      "source": "/adgm-foundation-setup",
+      "destination": "/adgm-company-formation",
+      "permanent": true
     }
   ],
   "headers": [
