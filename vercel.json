@@ -83,6 +83,11 @@
       "source": "/adgm-foundation-setup",
       "destination": "/adgm-company-formation",
       "permanent": true
+    },
+    {
+      "source": "/adgm-csp-registered-office",
+      "destination": "/adgm-annual-filings-licence-renewal",
+      "permanent": true
     }
   ],
   "headers": [
