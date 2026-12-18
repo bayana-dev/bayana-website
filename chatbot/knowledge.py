@@ -50,10 +50,11 @@ Visa & office solutions
 - Work Permits - for Golden Visa holders, eligible dependents and employees sponsored by other UAE companies - {SITE}/adgm-work-permit
 - Office Space & Lease Solutions - coworking, hot desks, dedicated desks and private offices at Addax Tower via sister company Aegis Coworking - {SITE}/adgm-office-space-lease
 - Lease Registration & Amendments - AccessRP lease registration, upgrades, amendments, renewals, surrenders, registered address updates - {SITE}/adgm-lease-registration
-Legal & documents
-- Notary Services at ADGM Courts - powers of attorney, resolutions, declarations - {SITE}/adgm-courts-notary
-- Non-Muslim Wills at ADGM Courts - {SITE}/adgm-non-muslim-will-registration
-- Translation & Attestation - certified translation, MOFA legalisation - {SITE}/legal-translation-attestation-abu-dhabi
+Legal & document services
+- Notary Services - notarisation of corporate and personal documents, specimen signatures, document dates, declarations, powers of attorney and resolutions via ADGM Courts Notary Public - {SITE}/adgm-courts-notary
+- Non-Muslim Wills - will preparation and notarisation at the ADGM Courts Wills Office: estate disposition, guardianship of minor children, or both - {SITE}/adgm-non-muslim-will-registration
+- Translation Services - personal, corporate and legal translation across many languages, certified translation where required - {SITE}/legal-translation-attestation-abu-dhabi
+- Document Attestation - UAE and international attestation, MOFA, embassy and consular attestation, legalisation for international use - {SITE}/document-attestation-legalisation-abu-dhabi
 Other
 - Other UAE free zones and Abu Dhabi mainland setup - {SITE}/uae-free-zone-company-setup
 
