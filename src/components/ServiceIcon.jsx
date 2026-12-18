@@ -46,13 +46,16 @@
 
 import {
   Archive, ArrowLeftRight, BadgeCheck, Briefcase, Building2, FileCheck2, Gem, Globe2, Landmark, Languages, Layers,
-  Plane, ScrollText, ShieldCheck, Stamp, Store,
+  Plane, ScrollText, ShieldCheck, Stamp, Store, KeyRound, IdCard, FileText,
 } from 'lucide-react'
 
 // One icon per service page (used on cards, menus and the footer)
 const ICONS = {
   'adgm-company-formation': Building2,
-  'adgm-csp-registered-office': BadgeCheck,
+  'adgm-immigration-portal-registration': BadgeCheck,
+  'adgm-real-estate-portal-registration': KeyRound,
+  'adgm-establishment-card-e-channel': IdCard,
+  'adgm-corporate-letters-noc-permits': FileText,
   'adgm-annual-filings-licence-renewal': FileCheck2,
   'adgm-company-closure': Archive,
   'adgm-aml-dnfbp-compliance': ShieldCheck,
