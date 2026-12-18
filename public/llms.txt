@@ -36,10 +36,11 @@ Key facts:
 - [Office Space & Lease Solutions](https://www.bayana.ae/adgm-office-space-lease): Coworking, dedicated desks and private offices at Addax Tower via Aegis Coworking.
 - [Lease Registration & Amendments](https://www.bayana.ae/adgm-lease-registration): AccessRP lease registration, upgrades, amendments, renewals and surrenders.
 
-## Legal & Documents
-- [Notary Services](https://www.bayana.ae/adgm-courts-notary): Powers of attorney, resolutions and declarations at ADGM Courts.
-- [Non-Muslim Wills](https://www.bayana.ae/adgm-non-muslim-will-registration): Register a will covering UAE assets and guardianship at ADGM Courts.
-- [Translation & Attestation](https://www.bayana.ae/legal-translation-attestation-abu-dhabi): Certified translation, MOFA legalisation and ADGM certificates.
+## Legal & Document Services
+- [Notary Services](https://www.bayana.ae/adgm-courts-notary): Notarisation of corporate and personal documents, signatures and powers of attorney.
+- [Non-Muslim Wills](https://www.bayana.ae/adgm-non-muslim-will-registration): Wills for estate disposition, guardianship of minor children, or both.
+- [Translation Services](https://www.bayana.ae/legal-translation-attestation-abu-dhabi): Personal, corporate and legal translation across a wide range of languages.
+- [Document Attestation](https://www.bayana.ae/document-attestation-legalisation-abu-dhabi): UAE and international attestation: MOFA, embassy and consular legalisation.
 
 ## Other UAE jurisdictions
 - [Other UAE Free Zones](https://www.bayana.ae/uae-free-zone-company-setup): Abu Dhabi mainland, Meydan, Dubai South, Ajman and more.
