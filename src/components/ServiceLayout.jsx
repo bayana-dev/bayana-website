@@ -644,24 +644,23 @@ function ServiceLayout({ service }) {
 
           <div className="min-w-0">
             {s.compact && (
-              <ol className="relative">
+              <ol className="grid gap-4 sm:grid-cols-2 md:gap-5">
                 {s.sections.map((sec, si) => (
-                  <li key={sec.h2} className="group relative pb-4 pl-14 last:pb-0 md:pl-16">
-                    {/* timeline line joining the numbers */}
-                    {si < s.sections.length - 1 && (
-                      <span aria-hidden="true" className="absolute bottom-0 left-5 top-14 w-0.5 rounded-full bg-gradient-to-b from-brand-300 to-brand-100 md:left-6" />
-                    )}
-                    <span className="absolute left-0 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-brand-700 font-display text-sm font-bold text-white shadow-lift ring-4 ring-white transition duration-300 group-hover:scale-110 group-hover:bg-brand-600 md:h-12 md:w-12 md:text-base">
-                      {String(si + 1).padStart(2, '0')}
-                    </span>
+                  <li key={sec.h2} {...reveal(si % 2, true, 80)} className="flex">
                     <section
-                      {...reveal(si, 'left', 60)}
                       aria-labelledby={slugify(sec.h2)}
-                      className="relative overflow-hidden rounded-2xl border border-gray-200/80 bg-white p-5 shadow-soft transition duration-300 group-hover:-translate-y-0.5 group-hover:border-brand-200 group-hover:shadow-lift md:p-6"
+                      className="group relative flex w-full flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-white p-5 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift md:p-6"
                     >
-                      <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-brand-500 to-brand-700 opacity-0 transition duration-300 group-hover:opacity-100" />
-                      <h2 id={slugify(sec.h2)} className="scroll-mt-28 text-lg leading-snug md:text-xl">{sec.h2}</h2>
-                      {sec.text && <div className="prose-bayana mt-2 text-[15px] leading-relaxed text-body/90 md:text-base [&_p]:!text-left ">{verifyText(sec.text)}</div>}
+                      {/* big pale step number in the corner */}
+                      <span aria-hidden="true" className="pointer-events-none absolute -right-1 -top-3 select-none font-display text-[4.5rem] font-extrabold leading-none text-brand-100 transition duration-300 group-hover:text-brand-200 md:text-[5rem]">
+                        {String(si + 1).padStart(2, '0')}
+                      </span>
+                      <span className="relative mb-3 inline-flex w-fit items-center gap-2 rounded-full bg-brand-50 px-3 py-1 font-display text-xs font-bold uppercase tracking-[.15em] text-brand-700 ring-1 ring-brand-100">
+                        Step {String(si + 1).padStart(2, '0')}
+                      </span>
+                      <h2 id={slugify(sec.h2)} className="relative scroll-mt-28 pr-10 text-lg leading-snug md:text-xl">{sec.h2}</h2>
+                      {sec.text && <div className="prose-bayana relative mt-2 text-[15px] leading-relaxed text-body/90 md:text-base [&_p]:!text-left">{verifyText(sec.text)}</div>}
+                      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-brand-500 to-brand-700 transition duration-500 group-hover:scale-x-100" />
                     </section>
                   </li>
                 ))}
